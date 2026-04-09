@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-BK — Sistem Bimbingan & Konseling Online</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F0F4F8;
+      --surface: #FFFFFF;
+      --surface2: #F8FAFC;
+      --border: #E2E8F0;
+      --border2: #CBD5E1;
+      --text: #0F172A;
+      --text2: #475569;
+      --text3: #94A3B8;
+      --primary: #4F46E5;
+      --primary-light: #EEF2FF;
+      --primary-dark: #3730A3;
+      --accent: #06B6D4;
+      --accent-light: #ECFEFF;
+      --green: #10B981;
+      --green-light: #ECFDF5;
+      --amber: #F59E0B;
+      --amber-light: #FFFBEB;
+      --red: #EF4444;
+      --red-light: #FEF2F2;
+      --purple: #8B5CF6;
+      --purple-light: #F5F3FF;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .04);
+      --shadow: 0 4px 16px rgba(0, 0, 0, .08);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, .12);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --sidebar-w: 256px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 15px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Sora', sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .items-center {
+      align-items: center;
+    }
+
+    .justify-between {
+      justify-content: space-between;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .badge-primary {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge-green {
+      background: var(--green-light);
+      color: #059669;
+    }
+
+    .badge-amber {
+      background: var(--amber-light);
+      color: #D97706;
+    }
+
+    .badge-red {
+      background: var(--red-light);
+      color: #DC2626;
+    }
+
+    .badge-purple {
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+
+    .badge-cyan {
+      background: var(--accent-light);
+      color: #0891B2;
+    }
+
+    .badge-gray {
+      background: #F1F5F9;
+      color: var(--text2);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-family: 'Sora', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, .3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text2);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      background: #059669;
+    }
+
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: .74rem;
+    }
+
+    .btn-icon {
+      padding: 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    /* STAT CARD */
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all .2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .stat-label {
+      font-size: .75rem;
+      color: var(--text2);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .stat-sub {
+      font-size: .72rem;
+      color: var(--text3);
+      margin-top: 4px;
+    }
+
+    .stat-sub.good {
+      color: var(--green);
+    }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .82rem;
+    }
+
+    thead th {
+      padding: 10px 16px;
+      text-align: left;
+      font-family: 'Sora', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text2);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface2);
+    }
+
+    /* FORMS */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--text);
+      font-family: 'Sora', sans-serif;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border2);
+      border-radius: var(--radius-sm);
+      font-family: 'sans', sans-serif;
+      font-size: .85rem;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color .15s;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, .1);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    /* AVATAR */
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: .8rem;
+      flex-shrink: 0;
+    }
+
+    .av-indigo {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .av-cyan {
+      background: var(--accent-light);
+      color: #0891B2;
+    }
+
+    .av-green {
+      background: var(--green-light);
+      color: #059669;
+    }
+
+    .av-amber {
+      background: var(--amber-light);
+      color: #D97706;
+    }
+
+    .av-purple {
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+
+    /* CHIP */
+    .chip {
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border2);
+      background: var(--surface);
+      color: var(--text2);
+      transition: all .15s;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .chip:hover,
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalIn .2s ease;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(.95) translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* LOGIN */
+    #login-page {
+      min-height: 100vh;
+      display: flex;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4338ca 70%, #4F46E5 100%);
+    }
+
+    .login-left {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(99, 102, 241, .3) 0%, transparent 60%), radial-gradient(circle at 80% 20%, rgba(6, 182, 212, .2) 0%, transparent 50%);
+    }
+
+    .login-left-content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      max-width: 480px;
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .login-logo {
+      width: 52px;
+      height: 52px;
+      background: rgba(255, 255, 255, .15);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, .2);
+    }
+
+    .login-brand-name {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .login-brand-sub {
+      font-size: .78rem;
+      opacity: .7;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .login-headline {
+      font-family: 'Sora', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .login-headline span {
+      color: #67E8F9;
+    }
+
+    .login-desc {
+      font-size: .9rem;
+      opacity: .75;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .login-features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .login-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .login-feature-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .login-feature-text {
+      font-size: .82rem;
+      opacity: .85;
+    }
+
+    .login-right {
+      width: 440px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      flex-shrink: 0;
+    }
+
+    .login-form-wrap {
+      width: 100%;
+    }
+
+    .login-form-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-form-sub {
+      font-size: .85rem;
+      color: var(--text2);
+      margin-bottom: 28px;
+    }
+
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .role-chip {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      text-align: center;
+      transition: all .15s;
+    }
+
+    .role-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .role-chip.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .role-chip-icon {
+      font-size: 1.3rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .role-chip-label {
+      font-size: .72rem;
+      font-weight: 700;
+      font-family: 'Sora', sans-serif;
+      color: var(--text2);
+    }
+
+    .role-chip.selected .role-chip-label {
+      color: var(--primary);
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .login-submit {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: all .15s;
+      margin-top: 4px;
+    }
+
+    .login-submit:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, .35);
+    }
+
+    .login-note {
+      text-align: center;
+      font-size: .75rem;
+      color: var(--text3);
+      margin-top: 16px;
+    }
+
+    .login-note a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      box-shadow: 2px 0 16px rgba(0, 0, 0, .04);
+    }
+
+    .sidebar-brand {
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo {
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand-name {
+      font-family: 'Sora', sans-serif;
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .sidebar-brand-sub {
+      font-size: .65rem;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 12px 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-section-label {
+      font-size: .64rem;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 10px 10px 4px;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all .15s;
+      font-size: .82rem;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--red);
+      color: #fff;
+      font-size: .64rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .sidebar-user {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar-user-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sidebar-user-name {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--text);
+      font-family: 'Sora', sans-serif;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sidebar-user-role {
+      font-size: .7rem;
+      color: var(--text3);
+    }
+
+    .sidebar-logout {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text2);
+      transition: all .15s;
+      flex-shrink: 0;
+    }
+
+    .sidebar-logout:hover {
+      background: var(--red-light);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    /* MAIN */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .topbar-sub {
+      font-size: .75rem;
+      color: var(--text3);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-notif {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text2);
+      position: relative;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+    }
+
+    .page-content {
+      padding: 28px;
+      flex: 1;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .page-desc {
+      font-size: .82rem;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    /* GRIDS */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    /* SEARCH */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      transition: border-color .15s;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      font-family: 'sans', sans-serif;
+      font-size: .82rem;
+      color: var(--text);
+      outline: none;
+      flex: 1;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar .search-bar {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    /* PROGRESS */
+    .progress-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width .4s ease;
+    }
+
+    /* CHAT */
+    .chat-layout {
+      display: flex;
+      height: calc(100vh - 130px);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chat-sidebar {
+      width: 300px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .chat-sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .chat-item {
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background .15s;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-item:hover {
+      background: var(--bg);
+    }
+
+    .chat-item.active {
+      background: var(--primary-light);
+    }
+
+    .chat-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-item-name {
+      font-weight: 600;
+      font-size: .82rem;
+      color: var(--text);
+    }
+
+    .chat-item-preview {
+      font-size: .74rem;
+      color: var(--text3);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chat-item-time {
+      font-size: .68rem;
+      color: var(--text3);
+      flex-shrink: 0;
+    }
+
+    .chat-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    .chat-bubble-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .chat-bubble-wrap.own {
+      flex-direction: row-reverse;
+    }
+
+    .bubble {
+      max-width: 68%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: .82rem;
+      line-height: 1.55;
+    }
+
+    .bubble.other {
+      background: var(--surface);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bubble.own {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble-time {
+      font-size: .65rem;
+      color: var(--text3);
+    }
+
+    .chat-notice {
+      background: var(--amber-light);
+      border-bottom: 1px solid #FDE68A;
+      padding: 10px 16px;
+      font-size: .75rem;
+      color: #92400E;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+
+    .chat-input-area {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .chat-input-area textarea {
+      flex: 1;
+      border: 1.5px solid var(--border2);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: 'sans', sans-serif;
+      font-size: .82rem;
+      resize: none;
+      outline: none;
+      min-height: 42px;
+      max-height: 120px;
+    }
+
+    .chat-input-area textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .chat-send {
+      width: 42px;
+      height: 42px;
+      background: var(--primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: #fff;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chat-send:hover {
+      background: var(--primary-dark);
+    }
+
+    /* PROFILE */
+    .profile-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #6366F1 100%);
+      border-radius: var(--radius);
+      padding: 32px;
+      color: white;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .profile-av-lg {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      border: 3px solid rgba(255, 255, 255, .4);
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .profile-role {
+      opacity: .75;
+      font-size: .82rem;
+      margin: 4px 0 12px;
+    }
+
+    /* ALUR */
+    .alur-wrap {
+      display: flex;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+    }
+
+    .alur-step {
+      flex: 1;
+      padding: 14px;
+      position: relative;
+      background: var(--surface2);
+      border-right: 1px solid var(--border);
+    }
+
+    .alur-step:last-child {
+      border-right: none;
+    }
+
+    .alur-step.highlight {
+      background: var(--primary-light);
+    }
+
+    .alur-step::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-left: 10px solid var(--border);
+      z-index: 2;
+    }
+
+    .alur-step:last-child::after {
+      display: none;
+    }
+
+    .alur-num {
+      font-family: 'Sora', sans-serif;
+      font-size: .65rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .alur-icon {
+      font-size: 1.3rem;
+      margin: 4px 0;
+    }
+
+    .alur-label {
+      font-size: .75rem;
+      font-weight: 700;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .alur-desc {
+      font-size: .68rem;
+      color: var(--text3);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    /* BAR CHART */
+    .bar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bar-label {
+      font-size: .75rem;
+      color: var(--text2);
+      width: 90px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .bar-value {
+      font-size: .75rem;
+      font-weight: 700;
+      width: 28px;
+      text-align: right;
+      font-family: 'Sora', sans-serif;
+    }
+
+    /* MATRIX */
+    .matrix-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+      font-size: .75rem;
+    }
+
+    .matrix-check.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 99px;
+    }
+
+    /* APP */
+    #app {
+      display: flex;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-page">
+    <div class="login-left">
+      <div class="login-left-content">
+        <div class="login-brand">
+          <div class="login-logo">💬</div>
+          <div>
+            <div class="login-brand-name">E-BK</div>
+            <div class="login-brand-sub">Bimbingan & Konseling Online</div>
+          </div>
+        </div>
+        <h1 class="login-headline">Konsultasi <span>Rahasia</span>,<br>Solusi Nyata.</h1>
+        <p class="login-desc">Platform konseling digital yang aman, nyaman, dan terpercaya untuk mendukung perkembangan
+          siswa.</p>
+        <div class="login-features">
+          <div class="login-feature">
+            <div class="login-feature-icon">🔒</div>
+            <div class="login-feature-text">Kerahasiaan terjaga penuh — hanya guru BK yang bisa melihat</div>
+          </div>
+          <div class="login-feature">
+            <div class="login-feature-icon">⚡</div>
+            <div class="login-feature-text">Respons cepat, konsultasi real-time via chat langsung</div>
+          </div>
+          <div class="login-feature">
+            <div class="login-feature-icon">📊</div>
+            <div class="login-feature-text">Rekap laporan lengkap untuk mendukung perkembangan siswa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-form-wrap">
+        <h2 class="login-form-title">Masuk ke E-BK</h2>
+        <p class="login-form-sub">Pilih peran Anda untuk melanjutkan</p>
+        <div class="role-selector" id="roleSelector">
+          <div class="role-chip" onclick="selectRole('siswa',this)"><span class="role-chip-icon">🎓</span><span
+              class="role-chip-label">Siswa</span></div>
+          <div class="role-chip" onclick="selectRole('guru',this)"><span class="role-chip-icon">👩‍🏫</span><span
+              class="role-chip-label">Guru BK</span></div>
+          <div class="role-chip" onclick="selectRole('admin',this)"><span class="role-chip-icon">🛡️</span><span
+              class="role-chip-label">Admin</span></div>
+          <div class="role-chip" onclick="selectRole('superadmin',this)"><span class="role-chip-icon">👑</span><span
+              class="role-chip-label">Super Admin</span></div>
+        </div>
+        <div class="login-form">
+          <div class="form-group"><label class="form-label" id="loginLabel">NIS Siswa</label><input type="text"
+              class="form-control" placeholder="Masukkan identitas Anda"></div>
+          <div class="form-group"><label class="form-label">Kata Sandi</label><input type="password"
+              class="form-control" placeholder="••••••••"></div>
+          <button class="login-submit" onclick="doLogin()">Masuk Sekarang →</button>
+        </div>
+        <p class="login-note">Lupa kata sandi? <a href="#">Hubungi Admin</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">💬</div>
+        <div>
+          <div class="sidebar-brand-name">E-BK</div>
+          <div class="sidebar-brand-sub" id="sidebarRoleSub">—</div>
+        </div>
+      </div>
+      <div class="sidebar-nav" id="sidebarNav"></div>
+      <div class="sidebar-user">
+        <div class="avatar av-indigo" id="sidebarAv">SA</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebarName">—</div>
+          <div class="sidebar-user-role" id="sidebarRole">—</div>
+        </div>
+        <button class="sidebar-logout" onclick="doLogout()" title="Keluar">🚪</button>
+      </div>
+    </nav>
+    <div class="main-content">
+      <div class="topbar">
+        <div>
+          <div class="topbar-title" id="topTitle">Dashboard</div>
+          <div class="topbar-sub" id="topSub">—</div>
+        </div>
+        <div class="topbar-actions">
+          <div class="topbar-notif">🔔<span class="notif-dot"></span></div>
+          <div class="avatar av-indigo" id="topAv">SA</div>
+        </div>
+      </div>
+      <div class="page-content" id="pageContent"></div>
+    </div>
+  </div>
+  <div id="modalWrap"></div>
+
+  <script>
+    let role = 'siswa';
+
+    const USERS = {
+      siswa: { name: 'Ahmad Fauzi', role: 'Siswa', sub: 'Kelas XI IPA 2', av: 'AF', avc: 'av-cyan' },
+      guru: { name: 'Ibu Rahayu, S.Pd', role: 'Guru BK', sub: 'Guru Bimbingan Konseling', av: 'RY', avc: 'av-green' },
+      admin: { name: 'Budi Santoso', role: 'Admin', sub: 'Administrator Sistem', av: 'BS', avc: 'av-amber' },
+      superadmin: { name: 'Dr. Hendra, M.Pd', role: 'Super Admin', sub: 'Kepala Sistem E-BK', av: 'HD', avc: 'av-purple' },
+    };
+
+    const MENUS = {
+      siswa: [
+        { id: 'dashboard', icon: '🏠', label: 'Dashboard' },
+        { id: 'ajukan', icon: '✏️', label: 'Ajukan Konsultasi' },
+        { id: 'chat', icon: '💬', label: 'Chat', badge: 2 },
+        { id: 'riwayat', icon: '📋', label: 'Riwayat Konsultasi' },
+        { id: 'asesmen-siswa', icon: '📝', label: 'Asesmen Saya', badge: 3 },
+        { id: 'profil', icon: '👤', label: 'Profil Saya' },
+      ],
+      guru: [
+        { id: 'dashboard', icon: '🏠', label: 'Dashboard' },
+        { id: 'layanan', icon: '📬', label: 'Layanan Konseling', badge: 4 },
+        { id: 'chat', icon: '💬', label: 'Chat', badge: 3 },
+        { id: 'catatan', icon: '📝', label: 'Catatan Konseling' },
+        { id: 'data-siswa', icon: '👥', label: 'Data Siswa' },
+        { id: 'laporan', icon: '📊', label: 'Rekap Laporan' },
+        { id: 'profil', icon: '👤', label: 'Profil Guru' },
+      ],
+      admin: [
+        { id: 'dashboard', icon: '🏠', label: 'Dashboard' },
+        { sec: 'Manajemen' },
+        { id: 'user-mgmt', icon: '👥', label: 'Manajemen User' },
+        { id: 'ticket-mgmt', icon: '🎫', label: 'Kelola Ticket' },
+        { id: 'kategori', icon: '🏷️', label: 'Kategori Layanan' },
+        { id: 'asesmen-admin', icon: '📋', label: 'Kelola Asesmen' },
+        { sec: 'Pengaturan' },
+        { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan Lembaga' },
+        { id: 'update-kelas', icon: '🔄', label: 'Update Kelas' },
+      ],
+      superadmin: [
+        { id: 'dashboard', icon: '🏠', label: 'Dashboard' },
+        { sec: 'Manajemen' },
+        { id: 'user-mgmt', icon: '👥', label: 'Manajemen User' },
+        { id: 'ticket-mgmt', icon: '🎫', label: 'Kelola Ticket' },
+        { id: 'kategori', icon: '🏷️', label: 'Kategori Layanan' },
+        { id: 'asesmen-admin', icon: '📋', label: 'Kelola Asesmen' },
+        { sec: 'Konfigurasi' },
+        { id: 'hak-akses', icon: '🔐', label: 'Hak Akses Menu' },
+        { id: 'pengaturan', icon: '⚙️', label: 'Pengaturan Lembaga' },
+        { id: 'update-kelas', icon: '🔄', label: 'Update Kelas' },
+      ],
+    };
+
+    function selectRole(r, el) {
+      role = r;
+      document.querySelectorAll('.role-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      const lbl = { siswa: 'NIS Siswa', guru: 'NIP Guru', admin: 'Username', superadmin: 'Username' };
+      document.getElementById('loginLabel').textContent = lbl[r];
+    }
+
+    function doLogin() {
+      document.getElementById('login-page').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      const u = USERS[role];
+      document.getElementById('sidebarRoleSub').textContent = u.role;
+      document.getElementById('sidebarName').textContent = u.name;
+      document.getElementById('sidebarRole').textContent = u.sub;
+      setAv('sidebarAv', u.av, u.avc);
+      setAv('topAv', u.av, u.avc);
+      buildNav();
+      navigate('dashboard');
+    }
+
+    function doLogout() {
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('login-page').classList.remove('hidden');
+    }
+
+    function setAv(id, init, cls) {
+      const el = document.getElementById(id);
+      el.textContent = init;
+      el.className = 'avatar ' + cls;
+    }
+
+    function buildNav() {
+      const nav = document.getElementById('sidebarNav');
+      nav.innerHTML = '';
+      (MENUS[role] || []).forEach(m => {
+        if (m.sec) {
+          nav.innerHTML += `<div class="nav-section-label">${m.sec}</div>`;
+        } else {
+          nav.innerHTML += `<div class="nav-item" id="ni-${m.id}" onclick="navigate('${m.id}')"><span class="nav-icon">${m.icon}</span><span>${m.label}</span>${m.badge ? `<span class="nav-badge">${m.badge}</span>` : ''}</div>`;
+        }
+      });
+    }
+
+    const PAGE_TITLES = {
+      dashboard: 'Dashboard', ajukan: 'Ajukan Konsultasi', chat: 'Chat & Pesan',
+      riwayat: 'Riwayat Konsultasi', profil: 'Profil', layanan: 'Layanan Konseling',
+      catatan: 'Catatan Konseling', 'data-siswa': 'Data Siswa', laporan: 'Rekap Laporan',
+      'user-mgmt': 'Manajemen User', 'ticket-mgmt': 'Kelola Ticket', kategori: 'Kategori Layanan',
+      pengaturan: 'Pengaturan Lembaga', 'update-kelas': 'Update Kelas', 'hak-akses': 'Hak Akses Menu',
+      'asesmen-admin': 'Kelola Asesmen', 'asesmen-siswa': 'Asesmen Saya', 'asesmen-isi': 'Isi Asesmen',
+    };
+
+    function navigate(page) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const ni = document.getElementById('ni-' + page);
+      if (ni) ni.classList.add('active');
+      document.getElementById('topTitle').textContent = PAGE_TITLES[page] || page;
+      document.getElementById('topSub').textContent = USERS[role].name + ' · ' + USERS[role].role;
+      const el = document.getElementById('pageContent');
+      el.innerHTML = '';
+      const pages = {
+        dashboard: renderDashboard, ajukan: renderAjukan, chat: renderChat, riwayat: renderRiwayat,
+        profil: renderProfil, layanan: renderLayanan, catatan: renderCatatan, 'data-siswa': renderDataSiswa,
+        laporan: renderLaporan, 'user-mgmt': renderUserMgmt, 'ticket-mgmt': renderTicketMgmt,
+        kategori: renderKategori, pengaturan: renderPengaturan, 'update-kelas': renderUpdateKelas, 'hak-akses': renderHakAkses,
+        'asesmen-admin': renderAsesmenAdmin, 'asesmen-siswa': renderAsesmenSiswa,
+      };
+      if (pages[page]) pages[page](el);
+      else el.innerHTML = `<div style="text-align:center;padding:60px;color:var(--text3)"><div style="font-size:2.5rem;margin-bottom:12px">🚧</div><div style="font-family:'Sora',sans-serif;font-weight:700">Halaman dalam pengembangan</div></div>`;
+    }
+
+    // ── HELPERS
+    function sc(icon, label, val, sub, bg, subClass) {
+      return `<div class="stat-card"><div class="stat-icon" style="background:${bg}">${icon}</div><div><div class="stat-label">${label}</div><div class="stat-value">${val}</div><div class="stat-sub ${subClass || ''}">${sub}</div></div></div>`;
+    }
+    function badge(cls, text) { return `<span class="badge ${cls}">${text}</span>`; }
+    function tr(cells) { return `<tr>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`; }
+    function fg(label, type, placeholder, val) {
+      if (type === 'textarea') return `<div class="form-group"><label class="form-label">${label}</label><textarea class="form-control" placeholder="${placeholder}"></textarea></div>`;
+      return `<div class="form-group"><label class="form-label">${label}</label><input type="${type}" class="form-control" placeholder="${placeholder}" ${val ? `value="${val}"` : ''}></div>`;
+    }
+    function av(init, cls) { return `<div class="avatar ${cls}">${init}</div>`; }
+
+    // ── DASHBOARD
+    function renderDashboard(el) {
+      if (role === 'siswa') {
+        el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Selamat datang, Ahmad! 👋</h1><p class="page-desc">Hari ini adalah saat yang tepat untuk berbicara.</p></div><button class="btn btn-primary" onclick="navigate('ajukan')">✏️ Ajukan Konsultasi</button></div>
+<div class="grid-4" style="margin-bottom:20px">
+  ${sc('📬', 'Konsultasi Aktif', '2', '1 baru', '#EEF2FF', 'good')}
+  ${sc('✅', 'Selesai', '5', 'total sesi', '#ECFDF5', '')}
+  ${sc('💬', 'Pesan Baru', '2', 'belum dibaca', '#ECFEFF', 'good')}
+  ${sc('📝', 'Asesmen Selesai', '4/12', '8 belum diisi', '#F5F3FF', '')}
+</div>
+<div style="margin-bottom:18px">
+  <div class="card" style="background:linear-gradient(135deg,#7C3AED 0%,#4F46E5 100%);border:none;cursor:pointer" onclick="navigate('asesmen-siswa')">
+    <div class="card-body" style="display:flex;align-items:center;gap:16px;padding:14px 20px;color:white">
+      <span style="font-size:1.8rem">📝</span>
+      <div style="flex:1">
+        <div style="font-family:'Sora',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:2px">8 Asesmen Belum Diisi!</div>
+        <div style="font-size:.74rem;opacity:.85">Lengkapi asesmen untuk layanan BK yang lebih personal dan sesuai kebutuhanmu.</div>
+      </div>
+      <div style="padding:7px 14px;background:rgba(255,255,255,.2);border-radius:var(--radius-sm);font-size:.78rem;font-weight:700;border:1.5px solid rgba(255,255,255,.3)">Isi Sekarang →</div>
+    </div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card"><div class="card-body">
+    <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px">Alur Konsultasi</h3>
+    <div class="alur-wrap">
+      <div class="alur-step highlight"><div class="alur-num">Step 1</div><div class="alur-icon">✏️</div><div class="alur-label">Ajukan</div><div class="alur-desc">Pilih guru & isi masalah</div></div>
+      <div class="alur-step"><div class="alur-num">Step 2</div><div class="alur-icon">💬</div><div class="alur-label">Chat</div><div class="alur-desc">Chat sambil menunggu</div></div>
+      <div class="alur-step"><div class="alur-num">Step 3</div><div class="alur-icon">👩‍🏫</div><div class="alur-label">Proses</div><div class="alur-desc">Guru merespon</div></div>
+      <div class="alur-step"><div class="alur-num">Step 4</div><div class="alur-icon">🏁</div><div class="alur-label">Selesai</div><div class="alur-desc">Guru verifikasi</div></div>
+    </div>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700">Konsultasi Aktif</h3></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${miniTicket('Kesulitan Matematika Trigonometri', 'Ibu Rahayu, S.Pd', 'Akademik', 'amber', 'Menunggu', '2 jam lalu')}
+      ${miniTicket('Konflik dengan Teman Sekelas', 'Ibu Sari, M.Pd', 'Sosial', 'primary', 'Diproses', '1 hari lalu')}
+    </div>
+  </div></div>
+</div>`;
+      } else if (role === 'guru') {
+        el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Dashboard Guru BK</h1><p class="page-desc">Ibu Rahayu, S.Pd — Semester Genap 2025/2026</p></div></div>
+<div class="grid-4" style="margin-bottom:20px">
+  ${sc('📬', 'Ticket Masuk', '18', '4 baru hari ini', '#EEF2FF', 'good')}
+  ${sc('⏳', 'Menunggu Respons', '6', 'perlu ditangani', '#FFFBEB', '')}
+  ${sc('🔄', 'Sedang Diproses', '8', 'aktif', '#ECFEFF', '')}
+  ${sc('✅', 'Selesai Bulan Ini', '47', '↑ 12% dari bulan lalu', '#ECFDF5', 'good')}
+</div>
+<div class="grid-2">
+  <div class="card"><div class="card-body">
+    <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px">Ticket Terbaru</h3>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${miniTicket('Masalah Kepercayaan Diri', 'Dewi Ayu — XI IPA 2', 'Pribadi', 'amber', 'Menunggu', '3 jam lalu')}
+      ${miniTicket('Kesulitan Konsentrasi', 'Rizky — X IPS 1', 'Akademik', 'primary', 'Diproses', '5 jam lalu')}
+      ${miniTicket('Pilihan Jurusan Kuliah', 'Siti — XII IPA 1', 'Karir', 'green', 'Selesai', '1 hari lalu')}
+    </div>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:16px">Distribusi Kasus Bulan Ini</h3>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      ${barItem('Akademik', 78, '#4F46E5', 78)}
+      ${barItem('Sosial', 65, '#06B6D4', 65)}
+      ${barItem('Karir', 45, '#10B981', 45)}
+      ${barItem('Pribadi', 38, '#8B5CF6', 38)}
+      ${barItem('Keluarga', 24, '#F59E0B', 24)}
+    </div>
+  </div></div>
+</div>`;
+      } else {
+        el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Dashboard ${role === 'superadmin' ? 'Super Admin' : 'Admin'}</h1><p class="page-desc">SMA Negeri 1 Contoh — T.A 2025/2026</p></div></div>
+<div class="grid-4" style="margin-bottom:20px">
+  ${sc('👥', 'Total Siswa', '856', '12 kelas aktif', '#EEF2FF', '')}
+  ${sc('🎫', 'Total Ticket', '234', 'bulan ini', '#ECFEFF', '')}
+  ${sc('⏳', 'Menunggu', '12', 'perlu respons', '#FFFBEB', '')}
+  ${sc('✅', 'Terselesaikan', '198', '84.6% rate', '#ECFDF5', 'good')}
+</div>
+<div class="grid-2">
+  <div class="card"><div class="card-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700">Ticket Terbaru</h3><button class="btn btn-ghost btn-sm" onclick="navigate('ticket-mgmt')">Lihat semua →</button></div>
+    <table><thead><tr><th>Siswa</th><th>Layanan</th><th>Guru</th><th>Status</th></tr></thead>
+    <tbody>
+      ${tr(['Ahmad Fauzi — XI IPA 2', 'Akademik', 'Ibu Rahayu', badge('badge-amber', 'Menunggu')])}
+      ${tr(['Dewi Sari — X IPS 1', 'Sosial', 'Ibu Sari', badge('badge-primary', 'Diproses')])}
+      ${tr(['Rizky — XII IPA 1', 'Karir', 'Bpk Andi', badge('badge-green', 'Selesai')])}
+    </tbody></table>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px">Guru BK Aktif</h3>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      ${guruRow('Ibu Rahayu, S.Pd', '8 ticket aktif', 'av-green', 'RY')}
+      ${guruRow('Ibu Sari, M.Pd', '5 ticket aktif', 'av-cyan', 'SR')}
+      ${guruRow('Bpk Andi, M.Pd', '3 ticket aktif', 'av-amber', 'AD')}
+    </div>
+  </div></div>
+</div>`;
+      }
+    }
+
+    function miniTicket(title, who, jenis, statusCls, statusLabel, time) {
+      return `<div style="background:var(--bg);border-radius:var(--radius-sm);padding:12px;border:1px solid var(--border)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+      <span style="font-size:.8rem;font-weight:700;font-family:'Sora',sans-serif;flex:1;padding-right:8px">${title}</span>
+      ${badge('badge-' + statusCls, statusLabel)}
+    </div>
+    <div style="font-size:.72rem;color:var(--text3);margin-bottom:8px">${who} · ${jenis} · ${time}</div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-primary btn-sm" onclick="navigate('chat')">💬 Chat</button>
+      <button class="btn btn-outline btn-sm">👁 Detail</button>
+    </div>
+  </div>`;
+    }
+
+    function barItem(label, pct, color, val) {
+      return `<div class="bar-item"><div class="bar-label">${label}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div><div class="bar-value" style="color:${color}">${val}</div></div>`;
+    }
+
+    function guruRow(name, info, avc, init) {
+      return `<div style="display:flex;align-items:center;gap:12px">${av(init, avc)}<div style="flex:1"><div style="font-size:.82rem;font-weight:600;font-family:'Sora',sans-serif">${name}</div><div style="font-size:.72rem;color:var(--text3)">${info}</div></div>${badge('badge-green', 'Aktif')}</div>`;
+    }
+
+    // ── AJUKAN KONSULTASI
+    function renderAjukan(el) {
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Ajukan Konsultasi</h1><p class="page-desc">Sampaikan masalahmu secara rahasia kepada Guru BK</p></div></div>
+<div style="max-width:640px">
+  <div class="card"><div class="card-body" style="display:flex;flex-direction:column;gap:20px">
+    <div>
+      <div style="font-family:'Sora',sans-serif;font-size:.72rem;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">1 — Pilih Guru BK</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${guruOption('Ibu Rahayu, S.Pd', 'Konselor Akademik & Karir', 'av-green', 'RY')}
+        ${guruOption('Ibu Sari, M.Pd', 'Konselor Pribadi & Sosial', 'av-cyan', 'SR')}
+        ${guruOption('Bpk Andi, M.Pd', 'Konselor Keluarga & Sosial', 'av-amber', 'AD')}
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'Sora',sans-serif;font-size:.72rem;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">2 — Jenis Layanan</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        ${layChip('📚', 'Akademik')}${layChip('👥', 'Sosial')}${layChip('👤', 'Pribadi')}
+        ${layChip('🎯', 'Karir')}${layChip('🏠', 'Keluarga')}${layChip('📌', 'Lainnya')}
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-family:'Sora',sans-serif;font-size:.72rem;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.08em">3 — Detail Konsultasi</div>
+      ${fg('Judul / Topik Masalah', 'text', 'Contoh: Kesulitan dalam pelajaran Matematika', '')}
+      ${fg('Ceritakan masalahmu', 'textarea', 'Ceritakan detail masalah yang kamu hadapi. Semua informasi bersifat rahasia...', '')}
+      ${fg('Tindakan yang sudah dilakukan (opsional)', 'textarea', 'Langkah apa yang sudah kamu coba sebelumnya?', '')}
+    </div>
+    <div style="background:var(--amber-light);border:1px solid #FDE68A;border-radius:var(--radius-sm);padding:12px;font-size:.78rem;color:#92400E;display:flex;gap:8px">
+      🔒 <span>Konsultasi ini <strong>sepenuhnya rahasia</strong>. Hanya kamu dan Guru BK yang dipilih yang dapat membaca percakapan ini.</span>
+    </div>
+    <button class="btn btn-primary" style="align-self:flex-start" onclick="showToast('✅ Konsultasi berhasil diajukan! Guru BK akan segera merespon.')">✉️ Kirim Konsultasi</button>
+  </div></div>
+</div>`;
+    }
+
+    function guruOption(name, desc, avc, init) {
+      return `<div onclick="this.closest('div').querySelectorAll('.guru-opt').forEach(o=>{o.style.borderColor='';o.style.background=''});this.style.borderColor='var(--primary)';this.style.background='var(--primary-light)'" class="guru-opt" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);cursor:pointer;transition:all .15s">
+    ${av(init, avc)}<div><div style="font-size:.82rem;font-weight:600;font-family:'Sora',sans-serif">${name}</div><div style="font-size:.72rem;color:var(--text3)">${desc}</div></div>
+    ${badge('badge-green', 'Tersedia')}
+  </div>`;
+    }
+
+    function layChip(icon, label) {
+      return `<div onclick="this.classList.toggle('active')" class="chip" style="display:flex;align-items:center;gap:6px;border-radius:var(--radius-sm);padding:9px 10px">${icon} ${label}</div>`;
+    }
+
+    // ── CHAT
+    function renderChat(el) {
+      const chats = role === 'siswa' ? [
+        { name: 'Ibu Rahayu, S.Pd', preview: 'Baik, saya akan membantu...', time: '10:45', avc: 'av-green', init: 'RY', active: true },
+        { name: 'Ibu Sari, M.Pd', preview: 'Sudah ada perkembangan?', time: 'Kemarin', avc: 'av-cyan', init: 'SR' },
+      ] : [
+        { name: 'Ahmad Fauzi', preview: 'Bu, saya masih bingung...', time: '10:45', avc: 'av-cyan', init: 'AF', active: true, badge: 2 },
+        { name: 'Dewi Ayu', preview: 'Terima kasih Bu', time: '09:30', avc: 'av-amber', init: 'DA' },
+        { name: 'Rizky Pratama', preview: 'Apakah saya bisa konsul...', time: 'Kemarin', avc: 'av-purple', init: 'RP', badge: 1 },
+      ];
+      const oppName = role === 'siswa' ? 'Ibu Rahayu, S.Pd' : 'Ahmad Fauzi';
+      const oppAvc = role === 'siswa' ? 'av-green' : 'av-cyan';
+      const oppInit = role === 'siswa' ? 'RY' : 'AF';
+      el.innerHTML = `
+<div class="chat-layout">
+  <div class="chat-sidebar">
+    <div class="chat-sidebar-header"><div class="search-bar" style="border-color:var(--border)"><span>🔍</span><input placeholder="Cari percakapan..." style="background:transparent;border:none;outline:none;font-family:'sans',sans-serif;font-size:.82rem;flex:1"></div></div>
+    <div class="chat-list">
+      ${chats.map(c => `<div class="chat-item ${c.active ? 'active' : ''}" onclick="document.querySelectorAll('.chat-item').forEach(i=>i.classList.remove('active'));this.classList.add('active')">
+        <div style="position:relative;flex-shrink:0">${av(c.init, c.avc)}${c.badge ? `<span style="position:absolute;top:-2px;right:-2px;background:var(--red);color:#fff;font-size:.58rem;font-weight:700;padding:1px 5px;border-radius:99px">${c.badge}</span>` : ''}</div>
+        <div class="chat-item-info"><div class="chat-item-name">${c.name}</div><div class="chat-item-preview">${c.preview}</div></div>
+        <div class="chat-item-time">${c.time}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="chat-main">
+    <div class="chat-notice">🔒 <span>Percakapan ini bersifat <strong>rahasia</strong>. Hanya Anda dan lawan bicara yang dapat membaca pesan ini.</span></div>
+    <div class="chat-header">
+      ${av(oppInit, oppAvc)}
+      <div><div style="font-weight:700;font-size:.85rem;font-family:'Sora',sans-serif">${oppName}</div><div style="font-size:.72rem;color:var(--green)">● Online</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        ${role === 'guru' ? `<button class="btn btn-green btn-sm" onclick="showToast('✅ Sesi konsultasi ditandai selesai! Chat dinonaktifkan.')">✅ Tandai Selesai</button>` : ''}
+        <button class="btn btn-ghost btn-sm">👁 Lihat Ticket</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMsgs">
+      ${chatBubble('other', oppInit, oppAvc, 'Halo! Ada yang bisa saya bantu hari ini?', '10:30')}
+      ${chatBubble('own', '', '', 'Bu, saya sedang kesulitan dengan pelajaran matematika terutama trigonometri.', '10:32')}
+      ${chatBubble('other', oppInit, oppAvc, 'Tenang ya, kita coba selesaikan bersama. Bisa ceritakan bagian mana yang paling sulit?', '10:33')}
+      ${chatBubble('own', '', '', 'Saya tidak mengerti soal sin cos tan Bu, terutama untuk sudut-sudut istimewa.', '10:35')}
+      ${chatBubble('other', oppInit, oppAvc, 'Baik, mari kita mulai dari dasar. Saya akan kirimkan panduan dan kita diskusikan bersama.', '10:36')}
+    </div>
+    <div class="chat-input-area">
+      <textarea id="chatIn" placeholder="Ketik pesan..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();doSend()}"></textarea>
+      <button class="chat-send" onclick="doSend()">➤</button>
+    </div>
+  </div>
+</div>`;
+    }
+
+    function chatBubble(side, init, avc, text, time) {
+      if (side === 'other') {
+        return `<div class="chat-bubble-wrap"><div class="avatar ${avc}" style="width:28px;height:28px;font-size:.65rem">${init}</div><div><div class="bubble other">${text}</div><div class="bubble-time" style="margin-top:3px;font-size:.65rem;color:var(--text3)">${time}</div></div></div>`;
+      } else {
+        return `<div class="chat-bubble-wrap own"><div><div class="bubble own">${text}</div><div class="bubble-time" style="margin-top:3px;text-align:right;font-size:.65rem;color:var(--text3)">${time}</div></div></div>`;
+      }
+    }
+
+    function doSend() {
+      const inp = document.getElementById('chatIn');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const msgs = document.getElementById('chatMsgs');
+      const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      msgs.innerHTML += chatBubble('own', '', '', txt, now);
+      inp.value = '';
+      msgs.scrollTop = msgs.scrollHeight;
+      setTimeout(() => {
+        msgs.innerHTML += chatBubble('other', 'RY', 'av-green', 'Terima kasih sudah berbagi. Saya akan segera menindaklanjuti pesan Anda.', now);
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 1300);
+    }
+
+    // ── RIWAYAT
+    function renderRiwayat(el) {
+      const data = [
+        { title: 'Masalah Sosial — Konflik dengan Teman', guru: 'Ibu Sari, M.Pd', jenis: 'Sosial', tgl: '15 Mar 2026', pesan: 24 },
+        { title: 'Kesulitan Konsentrasi Belajar', guru: 'Ibu Rahayu, S.Pd', jenis: 'Akademik', tgl: '02 Feb 2026', pesan: 18 },
+        { title: 'Masalah Keluarga — Komunikasi Orang Tua', guru: 'Bpk Andi, M.Pd', jenis: 'Keluarga', tgl: '10 Jan 2026', pesan: 31 },
+      ];
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Riwayat Konsultasi</h1><p class="page-desc">Semua sesi konsultasi yang telah selesai</p></div></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+  ${data.map(d => `<div class="card"><div class="card-body">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+      <div style="flex:1">
+        <h3 style="font-family:'Sora',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:8px">${d.title}</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          ${badge('badge-gray', '👩‍🏫 ' + d.guru)} ${badge('badge-primary', d.jenis)} ${badge('badge-green', '✅ Selesai')} ${badge('badge-gray', '📅 ' + d.tgl)}
+        </div>
+        <div style="font-size:.75rem;color:var(--text3)">💬 ${d.pesan} pesan dalam percakapan · Riwayat tetap tersimpan</div>
+      </div>
+      <button class="btn btn-outline btn-sm">📖 Lihat Riwayat</button>
+    </div>
+  </div></div>`).join('')}
+</div>`;
+    }
+
+    // ── PROFIL
+    function renderProfil(el) {
+      const u = USERS[role];
+      el.innerHTML = `
+<div class="profile-hero">
+  <div class="profile-av-lg">${u.av}</div>
+  <div>
+    <div class="profile-name">${u.name}</div>
+    <div class="profile-role">${u.role} — ${u.sub}</div>
+    <div style="display:flex;gap:8px">${badge('', '✅ Aktif').replace('class="badge "', 'class="badge" style="background:rgba(255,255,255,.2);color:white;border:1px solid rgba(255,255,255,.3)"')}</div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card"><div class="card-body">
+    <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:18px">Informasi Pribadi</h3>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      ${fg('Nama Lengkap', 'text', '', u.name)}
+      ${fg(role === 'siswa' ? 'NIS' : 'NIP', 'text', '', role === 'siswa' ? '2024001234' : '198509152010')}
+      ${role === 'siswa' ? fg('Kelas', 'text', '', 'XI IPA 2') : ''}
+      ${fg('Email', 'email', '', 'user@sekolah.sch.id')}
+      ${fg('No. Telepon', 'text', '', '+62 812 3456 7890')}
+      <button class="btn btn-primary btn-sm" style="align-self:flex-start" onclick="showToast('✅ Profil berhasil diperbarui!')">💾 Simpan Perubahan</button>
+    </div>
+  </div></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    ${role === 'guru' ? `<div class="card"><div class="card-body">
+      <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px">Statistik Konseling</h3>
+      <div class="grid-2">
+        ${miniStat('247', 'Total Sesi')} ${miniStat('94%', 'Tingkat Selesai')} ${miniStat('4.8', 'Rating Siswa')} ${miniStat('18', 'Aktif Bulan Ini')}
+      </div>
+    </div></div>`: ''}
+    <div class="card"><div class="card-body">
+      <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px">Ubah Kata Sandi</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${fg('Kata Sandi Lama', 'password', 'Kata sandi saat ini', '')}
+        ${fg('Kata Sandi Baru', 'password', 'Minimal 8 karakter', '')}
+        ${fg('Konfirmasi Sandi', 'password', 'Ulangi kata sandi baru', '')}
+        <button class="btn btn-outline btn-sm" style="align-self:flex-start" onclick="showToast('🔒 Kata sandi berhasil diubah!')">🔒 Ubah Sandi</button>
+      </div>
+    </div></div>
+  </div>
+</div>`;
+    }
+
+    function miniStat(val, lbl) {
+      return `<div style="text-align:center;padding:12px;background:var(--bg);border-radius:var(--radius-sm)"><div style="font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:800;color:var(--primary)">${val}</div><div style="font-size:.7rem;color:var(--text3);margin-top:2px">${lbl}</div></div>`;
+    }
+
+    // ── LAYANAN KONSELING
+    function renderLayanan(el) {
+      const tix = [
+        { id: 'T-001', siswa: 'Ahmad Fauzi', kelas: 'XI IPA 2', jenis: 'Akademik', topik: 'Kesulitan Matematika Trigonometri', waktu: '2 jam lalu', status: 'menunggu' },
+        { id: 'T-002', siswa: 'Dewi Ayu', kelas: 'X IPS 1', jenis: 'Pribadi', topik: 'Masalah kepercayaan diri di kelas', waktu: '4 jam lalu', status: 'diproses' },
+        { id: 'T-003', siswa: 'Rizky Pratama', kelas: 'XI IPS 2', jenis: 'Sosial', topik: 'Konflik dengan teman sebangku', waktu: '1 hari lalu', status: 'menunggu' },
+        { id: 'T-004', siswa: 'Siti Nurhaliza', kelas: 'XII IPA 1', jenis: 'Karir', topik: 'Bingung memilih jurusan kuliah', waktu: '1 hari lalu', status: 'diproses' },
+      ];
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Layanan Konseling</h1><p class="page-desc">Kelola dan respon ticket konsultasi siswa</p></div></div>
+<div style="margin-bottom:14px"><div class="chip-group">
+  <div class="chip active">Semua (18)</div>
+  <div class="chip">Akademik (6)</div>
+  <div class="chip">Sosial (4)</div>
+  <div class="chip">Pribadi (3)</div>
+  <div class="chip">Karir (3)</div>
+  <div class="chip">Keluarga (2)</div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+  ${tix.map(t => `<div class="card"><div class="card-body">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span style="font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;color:var(--text3)">${t.id}</span>
+          ${badge('badge-primary', t.jenis)} ${badge(t.status === 'menunggu' ? 'badge-amber' : 'badge-cyan', t.status === 'menunggu' ? 'Menunggu' : 'Diproses')}
+        </div>
+        <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:4px">${t.topik}</h3>
+        <div style="font-size:.74rem;color:var(--text2)">👤 ${t.siswa} — ${t.kelas} · ⏱ ${t.waktu}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-shrink:0">
+        <button class="btn btn-primary btn-sm" onclick="navigate('chat')">💬 Balas & Chat</button>
+        <button class="btn btn-green btn-sm" onclick="showToast('✅ Ticket ${t.id} ditandai selesai!')">✅ Selesai</button>
+        <button class="btn btn-ghost btn-sm">👁</button>
+      </div>
+    </div>
+  </div></div>`).join('')}
+</div>`;
+    }
+
+    // ── CATATAN KONSELING
+    function renderCatatan(el) {
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Catatan Konseling</h1><p class="page-desc">Dokumentasi sesi konseling</p></div><button class="btn btn-primary" onclick="modalCatatan()">+ Tambah Catatan</button></div>
+<div class="toolbar">
+  <div class="search-bar flex-1"><span>🔍</span><input placeholder="Cari siswa..." style="background:transparent;border:none;outline:none;font-family:'sans',sans-serif;font-size:.82rem;flex:1"></div>
+  <select class="form-control" style="width:150px"><option>Semua Kelas</option><option>XI IPA 2</option><option>XII IPA 1</option></select>
+  <select class="form-control" style="width:150px"><option>Semua Bulan</option><option>Maret 2026</option><option>Februari 2026</option></select>
+</div>
+<div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>Tanggal</th><th>Nama Siswa</th><th>Kelas</th><th>Masalah</th><th>Tindakan</th><th>Status</th><th>Aksi</th></tr></thead>
+  <tbody>
+    ${cRow('15 Mar 2026', 'Ahmad Fauzi', 'XI IPA 2', 'Kesulitan belajar matematika', 'Memberikan strategi belajar & jadwal rutin', 'Selesai')}
+    ${cRow('14 Mar 2026', 'Dewi Ayu', 'X IPS 1', 'Kurang percaya diri', 'Konseling individu, latihan self-esteem', 'Proses')}
+    ${cRow('12 Mar 2026', 'Rizky Pratama', 'XI IPS 2', 'Konflik dengan teman', 'Mediasi & resolusi konflik', 'Selesai')}
+    ${cRow('10 Mar 2026', 'Siti Nurhaliza', 'XII IPA 1', 'Kebingungan pilihan karir', 'Tes minat bakat & diskusi karir', 'Proses')}
+    ${cRow('08 Mar 2026', 'Budi Gunawan', 'XI IPS 3', 'Masalah keluarga', 'Konseling keluarga, rujukan psikolog', 'Selesai')}
+  </tbody>
+</table></div></div>`;
+    }
+
+    function cRow(tgl, nama, kelas, masalah, tindakan, status) {
+      return tr([tgl, `<span style="font-weight:600;font-family:'Sora',sans-serif">${nama}</span>`, kelas, masalah, tindakan, badge(status === 'Selesai' ? 'badge-green' : 'badge-primary', status), `<div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm">✏️</button><button class="btn btn-ghost btn-sm" style="color:var(--red)">🗑️</button></div>`]);
+    }
+
+    function modalCatatan() {
+      showModal('Tambah Catatan Konseling', `
+    ${fg('Nama Siswa', 'text', 'Cari nama siswa...', '')}
+    ${fg('Tanggal Konseling', 'date', '', '')}
+    ${fg('Masalah', 'textarea', 'Deskripsikan masalah yang dihadapi siswa...', '')}
+    ${fg('Tindakan', 'textarea', 'Tindakan yang dilakukan oleh guru BK...', '')}
+    <div class="form-group"><label class="form-label">Status</label><select class="form-control"><option>Proses</option><option>Selesai</option></select></div>
+  `, 'Simpan Catatan');
+    }
+
+    // ── DATA SISWA
+    function renderDataSiswa(el) {
+      const avcs = ['av-cyan', 'av-amber', 'av-purple', 'av-green', 'av-indigo'];
+      const siswa = [
+        { nama: 'Ahmad Fauzi', kelas: 'XI IPA 2', total: 7, terakhir: '15 Mar 2026', status: 'Aktif' },
+        { nama: 'Dewi Ayu', kelas: 'X IPS 1', total: 3, terakhir: '14 Mar 2026', status: 'Aktif' },
+        { nama: 'Rizky Pratama', kelas: 'XI IPS 2', total: 5, terakhir: '12 Mar 2026', status: 'Selesai' },
+        { nama: 'Siti Nurhaliza', kelas: 'XII IPA 1', total: 12, terakhir: '10 Mar 2026', status: 'Aktif' },
+        { nama: 'Budi Gunawan', kelas: 'XI IPS 3', total: 2, terakhir: '08 Mar 2026', status: 'Selesai' },
+      ];
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Data Siswa</h1><p class="page-desc">Siswa yang pernah melakukan konsultasi</p></div></div>
+<div class="toolbar">
+  <div class="search-bar" style="flex:1"><span>🔍</span><input placeholder="Cari siswa..." style="background:transparent;border:none;outline:none;font-family:'sans',sans-serif;font-size:.82rem;flex:1"></div>
+  <select class="form-control" style="width:150px"><option>Semua Kelas</option><option>X IPA 1</option><option>XI IPS 2</option><option>XII IPA 1</option></select>
+</div>
+<div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>Siswa</th><th>Kelas</th><th>Total Konsultasi</th><th>Terakhir Konsul</th><th>Status</th><th>Aksi</th></tr></thead>
+  <tbody>
+    ${siswa.map((s, i) => {
+        const init = s.nama.split(' ').slice(0, 2).map(w => w[0]).join('');
+        return tr([`<div style="display:flex;align-items:center;gap:8px">${av(init, avcs[i % avcs.length])}<span style="font-weight:600;font-family:'Sora',sans-serif;font-size:.82rem">${s.nama}</span></div>`, s.kelas, `<span style="font-family:'Sora',sans-serif;font-weight:700;color:var(--primary)">${s.total}</span>`, s.terakhir, badge(s.status === 'Aktif' ? 'badge-primary' : 'badge-green', s.status), `<button class="btn btn-ghost btn-sm">📋 Riwayat</button>`]);
+      }).join('')}
+  </tbody>
+</table></div></div>`;
+    }
+
+    // ── LAPORAN
+    function renderLaporan(el) {
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Rekap Laporan</h1><p class="page-desc">Laporan konseling per siswa, kelas, dan bulan</p></div><button class="btn btn-primary">📥 Export</button></div>
+<div class="toolbar">
+  <select class="form-control" style="width:160px"><option>Semua Kelas</option><option>X IPA 1</option><option>XI IPS 2</option><option>XII IPA 1</option></select>
+  <select class="form-control" style="width:160px"><option>Maret 2026</option><option>Februari 2026</option><option>Januari 2026</option></select>
+  <select class="form-control" style="width:160px"><option>Semua Jenis</option><option>Akademik</option><option>Sosial</option><option>Pribadi</option></select>
+</div>
+<div class="grid-4" style="margin-bottom:20px">
+  ${sc('📊', 'Total Kasus', '78', 'Maret 2026', '#EEF2FF', '')}
+  ${sc('✅', 'Terselesaikan', '65', '83.3%', '#ECFDF5', 'good')}
+  ${sc('🔄', 'Dalam Proses', '10', '12.8%', '#ECFEFF', '')}
+  ${sc('⏳', 'Menunggu', '3', '3.8%', '#FFFBEB', '')}
+</div>
+<div class="grid-2">
+  <div class="card"><div class="card-body">
+    <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:16px">Distribusi per Jenis Kasus</h3>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      ${lapBar('Akademik/Belajar', 32, 41, '#4F46E5')}
+      ${lapBar('Sosial', 18, 23, '#06B6D4')}
+      ${lapBar('Pribadi', 14, 18, '#8B5CF6')}
+      ${lapBar('Karir', 8, 10, '#10B981')}
+      ${lapBar('Keluarga', 6, 8, '#F59E0B')}
+    </div>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px">Rekap per Kelas</h3>
+    <table><thead><tr><th>Kelas</th><th>Kasus</th><th>Selesai</th><th>%</th></tr></thead>
+    <tbody>
+      ${lapKelas('X IPA 1', 15, 13, 87)}
+      ${lapKelas('X IPS 1', 12, 10, 83)}
+      ${lapKelas('XI IPA 2', 18, 16, 89)}
+      ${lapKelas('XI IPS 2', 14, 11, 79)}
+      ${lapKelas('XII IPA 1', 19, 15, 79)}
+    </tbody></table>
+  </div></div>
+</div>`;
+    }
+
+    function lapBar(label, val, pct, color) {
+      return `<div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:.78rem;color:var(--text2)">${label}</span><span style="font-size:.78rem;font-weight:700;color:${color};font-family:'Sora',sans-serif">${val} (${pct}%)</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div></div>`;
+    }
+
+    function lapKelas(kelas, kasus, selesai, pct) {
+      return tr([`<span style="font-weight:600">${kelas}</span>`, kasus, selesai, `<span style="font-family:'Sora',sans-serif;font-weight:700;color:${pct >= 85 ? 'var(--green)' : 'var(--amber)'}">${pct}%</span>`]);
+    }
+
+    // ── USER MGMT
+    function renderUserMgmt(el) {
+      const users = [
+        { nama: 'Ahmad Fauzi', r: 'Siswa', id: '2024001234', info: 'XI IPA 2', avc: 'av-cyan', init: 'AF' },
+        { nama: 'Dewi Ayu', r: 'Siswa', id: '2024001235', info: 'X IPS 1', avc: 'av-amber', init: 'DA' },
+        { nama: 'Ibu Rahayu, S.Pd', r: 'Guru BK', id: '198509152010', info: 'Guru BK', avc: 'av-green', init: 'RY' },
+        { nama: 'Ibu Sari, M.Pd', r: 'Guru BK', id: '197812202009', info: 'Guru BK', avc: 'av-purple', init: 'SR' },
+        { nama: 'Budi Santoso', r: 'Admin', id: 'ADM001', info: 'Administrator', avc: 'av-indigo', init: 'BS' },
+      ];
+      const rb = { Siswa: 'badge-cyan', 'Guru BK': 'badge-green', Admin: 'badge-amber', 'Super Admin': 'badge-purple' };
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Manajemen User</h1><p class="page-desc">Kelola akun siswa, guru BK, dan admin</p></div><button class="btn btn-primary" onclick="modalUser()">+ Tambah User</button></div>
+<div class="toolbar">
+  <div class="search-bar" style="flex:1"><span>🔍</span><input placeholder="Cari nama, NIS, atau email..." style="background:transparent;border:none;outline:none;font-family:'sans',sans-serif;font-size:.82rem;flex:1"></div>
+  <div class="chip-group">
+    <div class="chip active">Semua</div><div class="chip">Siswa</div><div class="chip">Guru BK</div><div class="chip">Admin</div>
+  </div>
+</div>
+<div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>User</th><th>Role</th><th>ID/NIS/NIP</th><th>Kelas/Jabatan</th><th>Status</th><th>Aksi</th></tr></thead>
+  <tbody>
+    ${users.map(u => tr([
+        `<div style="display:flex;align-items:center;gap:10px">${av(u.init, u.avc)}<span style="font-weight:600;font-family:'Sora',sans-serif;font-size:.82rem">${u.nama}</span></div>`,
+        badge(rb[u.r] || 'badge-gray', u.r),
+        `<span style="font-family:'Sora',sans-serif;font-size:.78rem">${u.id}</span>`,
+        u.info,
+        badge('badge-green', 'Aktif'),
+        `<div style="display:flex;gap:4px"><button class="btn btn-ghost btn-sm">✏️</button><button class="btn btn-ghost btn-sm" onclick="showToast('🔑 Reset sandi berhasil!')">🔑</button><button class="btn btn-ghost btn-sm" style="color:var(--red)">🗑️</button></div>`
+      ])).join('')}
+  </tbody>
+</table></div></div>`;
+    }
+
+    function modalUser() {
+      showModal('Tambah User Baru', `
+    <div class="form-group"><label class="form-label">Role</label><select class="form-control"><option>Siswa</option><option>Guru BK</option><option>Admin</option></select></div>
+    ${fg('Nama Lengkap', 'text', 'Masukkan nama lengkap', '')}
+    ${fg('NIS / NIP', 'text', 'Masukkan nomor induk', '')}
+    ${fg('Email', 'email', 'nama@sekolah.sch.id', '')}
+    ${fg('Kata Sandi Awal', 'password', 'Min. 8 karakter', '')}
+    <div class="form-group"><label class="form-label">Kelas / Jabatan</label><select class="form-control"><option>X IPA 1</option><option>XI IPS 2</option><option>XII IPA 1</option><option>Guru BK</option></select></div>
+  `, 'Buat Akun');
+    }
+
+    // ── TICKET MGMT
+    function renderTicketMgmt(el) {
+      const sb = { menunggu: 'badge-amber', diproses: 'badge-primary', selesai: 'badge-green' };
+      const sl = { menunggu: 'Menunggu', diproses: 'Diproses', selesai: 'Selesai' };
+      const tix = [
+        { id: 'T-001', siswa: 'Ahmad Fauzi — XI IPA 2', guru: 'Ibu Rahayu', layanan: 'Akademik', tgl: '15 Mar 2026', s: 'menunggu' },
+        { id: 'T-002', siswa: 'Dewi Ayu — X IPS 1', guru: 'Ibu Sari', layanan: 'Pribadi', tgl: '14 Mar 2026', s: 'diproses' },
+        { id: 'T-003', siswa: 'Rizky Pratama — XI IPS 2', guru: 'Ibu Rahayu', layanan: 'Sosial', tgl: '12 Mar 2026', s: 'selesai' },
+        { id: 'T-004', siswa: 'Siti Nurhaliza — XII IPA 1', guru: 'Bpk Andi', layanan: 'Karir', tgl: '10 Mar 2026', s: 'diproses' },
+        { id: 'T-005', siswa: 'Budi Gunawan — XI IPS 3', guru: 'Ibu Sari', layanan: 'Keluarga', tgl: '08 Mar 2026', s: 'selesai' },
+      ];
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Kelola Ticket</h1><p class="page-desc">Semua ticket konsultasi dalam sistem</p></div></div>
+<div class="toolbar">
+  <div class="search-bar" style="flex:1"><span>🔍</span><input placeholder="Cari ticket..." style="background:transparent;border:none;outline:none;font-family:'sans',sans-serif;font-size:.82rem;flex:1"></div>
+  <select class="form-control" style="width:150px"><option>Semua Status</option><option>Menunggu</option><option>Diproses</option><option>Selesai</option></select>
+  <select class="form-control" style="width:150px"><option>Semua Layanan</option><option>Akademik</option><option>Sosial</option><option>Karir</option></select>
+</div>
+<div class="card"><div class="table-wrap"><table>
+  <thead><tr><th>ID</th><th>Siswa</th><th>Guru BK</th><th>Layanan</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+  <tbody>
+    ${tix.map(t => tr([
+        `<span style="font-family:'Sora',sans-serif;font-weight:700;color:var(--text3);font-size:.78rem">${t.id}</span>`,
+        `<span style="font-weight:600">${t.siswa}</span>`, t.guru, badge('badge-primary', t.layanan), t.tgl,
+        badge(sb[t.s], sl[t.s]),
+        `<div style="display:flex;gap:4px"><button class="btn btn-ghost btn-sm">👁</button><button class="btn btn-ghost btn-sm" style="color:var(--red)">🗑️</button></div>`
+      ])).join('')}
+  </tbody>
+</table></div></div>`;
+    }
+
+    // ── KATEGORI
+    function renderKategori(el) {
+      const cats = [
+        { icon: '📚', name: 'Akademik / Belajar', desc: 'Masalah pelajaran, prestasi, kesulitan belajar', count: 45 },
+        { icon: '👥', name: 'Sosial', desc: 'Hubungan teman, pergaulan, bullying', count: 28 },
+        { icon: '👤', name: 'Pribadi', desc: 'Kepercayaan diri, emosi, mental health', count: 22 },
+        { icon: '🎯', name: 'Karir', desc: 'Pilihan jurusan, cita-cita, perencanaan karir', count: 18 },
+        { icon: '🏠', name: 'Keluarga', desc: 'Masalah keluarga, komunikasi rumah', count: 12 },
+        { icon: '📌', name: 'Lainnya', desc: 'Masalah umum yang tidak masuk kategori lain', count: 8 },
+      ];
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Kategori Layanan</h1><p class="page-desc">Kelola jenis layanan konseling yang tersedia</p></div><button class="btn btn-primary" onclick="showModal('Tambah Kategori','<div class=form-group><label class=form-label>Nama Kategori</label><input class=form-control placeholder=Nama kategori></div><div class=form-group><label class=form-label>Deskripsi</label><input class=form-control placeholder=Deskripsi singkat></div>','Simpan')">+ Kategori Baru</button></div>
+<div class="grid-3">
+  ${cats.map(c => `<div class="card" style="transition:all .2s;cursor:pointer" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+    <div class="card-body">
+      <div style="font-size:2rem;margin-bottom:10px">${c.icon}</div>
+      <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:4px">${c.name}</h3>
+      <p style="font-size:.75rem;color:var(--text2);line-height:1.5;margin-bottom:14px">${c.desc}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)">
+        <span style="font-size:.72rem;color:var(--text3)">${c.count} kasus bulan ini</span>
+        <div style="display:flex;gap:4px"><button class="btn btn-ghost btn-sm">✏️</button><button class="btn btn-ghost btn-sm" style="color:var(--red)">🗑️</button></div>
+      </div>
+    </div>
+  </div>`).join('')}
+</div>`;
+    }
+
+    // ── PENGATURAN
+    function renderPengaturan(el) {
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Pengaturan Lembaga</h1><p class="page-desc">Konfigurasi data dan pengaturan sistem E-BK</p></div></div>
+<div class="grid-2">
+  <div class="card"><div class="card-body">
+    <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:18px">Informasi Sekolah</h3>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      ${fg('Nama Sekolah', 'text', '', 'SMA Negeri 1 Contoh')}
+      ${fg('NPSN', 'text', '', '12345678')}
+      ${fg('Alamat Lengkap', 'text', '', 'Jl. Pendidikan No. 1, Kota Contoh')}
+      ${fg('Telepon', 'text', '', '(0341) 123456')}
+      ${fg('Email Sekolah', 'email', '', 'info@sman1contoh.sch.id')}
+      <div class="form-group"><label class="form-label">Logo Sekolah</label><div style="border:2px dashed var(--border2);border-radius:var(--radius-sm);padding:24px;text-align:center;cursor:pointer;font-size:.78rem;color:var(--text3)">🖼️ Klik untuk upload logo sekolah</div></div>
+      <button class="btn btn-primary btn-sm" style="align-self:flex-start" onclick="showToast('✅ Pengaturan berhasil disimpan!')">💾 Simpan</button>
+    </div>
+  </div></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card"><div class="card-body">
+      <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:18px">Pengaturan Sistem</h3>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        ${fg('Jam Layanan Mulai', 'time', '', '07:00')}
+        ${fg('Jam Layanan Berakhir', 'time', '', '17:00')}
+        ${fg('Batas Ticket Aktif per Siswa', 'number', '', '3')}
+        <div class="form-group"><label class="form-label">Notifikasi Email Otomatis</label>
+          <label style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg);border-radius:var(--radius-sm);cursor:pointer"><input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px"><span style="font-size:.82rem">Aktifkan notifikasi email</span></label>
+        </div>
+        <button class="btn btn-primary btn-sm" style="align-self:flex-start" onclick="showToast('✅ Pengaturan sistem disimpan!')">💾 Simpan</button>
+      </div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px">Tahun Ajaran</h3>
+      ${fg('Tahun Ajaran Aktif', 'text', '', '2025/2026')}
+      <div class="form-group" style="margin-top:12px"><label class="form-label">Semester</label><select class="form-control"><option>Genap</option><option>Ganjil</option></select></div>
+      <div style="margin-top:14px"><button class="btn btn-outline btn-sm" onclick="showToast('✅ Tahun ajaran diperbarui!')">🔄 Perbarui</button></div>
+    </div></div>
+  </div>
+</div>`;
+    }
+
+    // ── UPDATE KELAS
+    function renderUpdateKelas(el) {
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Update Kelas</h1><p class="page-desc">Proses kenaikan kelas untuk ajaran baru 2026/2027</p></div></div>
+<div class="grid-2" style="margin-bottom:20px">
+  <div class="card" style="border:2px solid var(--amber);background:var(--amber-light)"><div class="card-body">
+    <div style="display:flex;gap:12px">
+      <span style="font-size:1.5rem">⚠️</span>
+      <div><h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:4px;color:#92400E">Perhatian!</h3>
+      <p style="font-size:.78rem;color:#92400E;line-height:1.6">Proses update kelas akan mengubah data semua siswa secara permanen. Pastikan sudah backup data terlebih dahulu sebelum melanjutkan.</p></div>
+    </div>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px">Simulasi Kenaikan Kelas</h3>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+      ${naikRow('X → XI', '234 siswa naik kelas')}
+      ${naikRow('XI → XII', '228 siswa naik kelas')}
+      ${naikRow('XII → Alumni', '215 siswa lulus / alumni')}
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline btn-sm" onclick="showToast('🔍 Simulasi selesai. Periksa data sebelum konfirmasi.')">🔍 Simulasi</button>
+      <button class="btn btn-green btn-sm" onclick="showToast('✅ Kenaikan kelas berhasil diproses!')">✅ Proses Kenaikan</button>
+    </div>
+  </div></div>
+</div>
+<div class="card"><div class="card-body">
+  <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:14px">Daftar Kelas Aktif</h3>
+  <table><thead><tr><th>Kelas</th><th>Wali Kelas</th><th>Jumlah Siswa</th><th>Guru BK</th><th>Aksi</th></tr></thead>
+  <tbody>
+    ${kelasRow('X IPA 1', 'Pak Ahmad, S.Pd', 35, 'Ibu Rahayu')}
+    ${kelasRow('X IPS 1', 'Ibu Hana, S.Pd', 32, 'Ibu Sari')}
+    ${kelasRow('XI IPA 2', 'Pak Rudi, M.Pd', 36, 'Ibu Rahayu')}
+    ${kelasRow('XI IPS 2', 'Ibu Nani, S.Pd', 33, 'Bpk Andi')}
+    ${kelasRow('XII IPA 1', 'Pak Hendra, M.Pd', 38, 'Ibu Rahayu')}
+  </tbody></table>
+</div></div>`;
+    }
+
+    function naikRow(label, info) {
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--bg);border-radius:var(--radius-sm)"><span style="font-weight:700;font-family:'Sora',sans-serif;font-size:.82rem">${label}</span><span style="font-size:.75rem;color:var(--text2)">${info}</span></div>`;
+    }
+
+    function kelasRow(kelas, wali, jml, bk) {
+      return tr([`<span style="font-weight:700;font-family:'Sora',sans-serif">${kelas}</span>`, wali, jml, bk, `<button class="btn btn-ghost btn-sm">✏️ Edit</button>`]);
+    }
+
+    // ── HAK AKSES
+    function renderHakAkses(el) {
+      const menus = ['Dashboard', 'Manajemen User', 'Kelola Ticket', 'Kategori Layanan', 'Kelola Asesmen', 'Hak Akses Menu', 'Pengaturan Lembaga', 'Update Kelas', 'Laporan', 'Asesmen Saya'];
+      const roles2 = ['Super Admin', 'Admin', 'Guru BK', 'Siswa'];
+      const access = {
+        'Super Admin': [1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+        'Admin': [1, 1, 1, 1, 1, 0, 1, 1, 0, 0],
+        'Guru BK': [1, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+        'Siswa': [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      };
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Hak Akses Menu</h1><p class="page-desc">Konfigurasi akses menu berdasarkan role pengguna</p></div></div>
+<div class="card"><div class="card-body">
+  <div class="table-wrap"><table>
+    <thead><tr><th>Menu</th>${roles2.map(r => `<th style="text-align:center">${r}</th>`).join('')}</tr></thead>
+    <tbody>
+      ${menus.map((m, i) => `<tr><td style="font-weight:600">${m}</td>${roles2.map(r => `<td style="text-align:center"><div class="matrix-check ${access[r][i] ? 'checked' : ''}" onclick="this.classList.toggle('checked');this.textContent=this.classList.contains('checked')?'✓':''}">${access[r][i] ? '✓' : ''}</div></td>`).join('')}</tr>`).join('')}
+    </tbody>
+  </table></div>
+  <div style="margin-top:16px"><button class="btn btn-primary btn-sm" onclick="showToast('✅ Hak akses berhasil disimpan!')">💾 Simpan Perubahan</button></div>
+</div></div>`;
+    }
+
+    // ── ASESMEN DATA
+    const ASESMEN_KATEGORI = [
+      { id: 'kognitif', label: 'Asesmen Kognitif', icon: '🧠', color: '#4F46E5', bg: '#EEF2FF', desc: 'Mengukur kemampuan berpikir, memori, pemahaman, dan kapasitas intelektual siswa.' },
+      { id: 'sosem', label: 'Asesmen Sosial-Emosional', icon: '💛', color: '#D97706', bg: '#FFFBEB', desc: 'Menilai keterampilan interpersonal, regulasi emosi, empati, dan kesehatan mental.' },
+      { id: 'moral', label: 'Asesmen Moral', icon: '⚖️', color: '#059669', bg: '#ECFDF5', desc: 'Mengkaji perkembangan nilai, etika, dan pertimbangan moral siswa.' },
+      { id: 'fisik', label: 'Asesmen Fisik', icon: '🏃', color: '#0891B2', bg: '#ECFEFF', desc: 'Memantau kondisi kesehatan fisik, aktivitas, dan kebiasaan hidup sehat.' },
+      { id: 'gaya-belajar', label: 'Gaya Belajar', icon: '📖', color: '#7C3AED', bg: '#F5F3FF', desc: 'Mengidentifikasi modalitas belajar dominan: visual, auditori, atau kinestetik.' },
+      { id: 'perbedaan', label: 'Perbedaan Individu', icon: '🌈', color: '#BE185D', bg: '#FDF2F8', desc: 'Memahami keunikan kepribadian, bakat, minat, dan potensi tiap siswa.' },
+      { id: 'sosbud', label: 'Konteks Sosial & Budaya', icon: '🌍', color: '#B45309', bg: '#FFF7ED', desc: 'Mengevaluasi latar belakang keluarga, lingkungan, dan pengaruh budaya pada siswa.' },
+      { id: 'abk', label: 'Asesmen Anak Berkebutuhan Khusus', icon: '♿', color: '#6D28D9', bg: '#F5F3FF', desc: 'Instrumen khusus untuk mengidentifikasi kebutuhan dan dukungan siswa ABK.' },
+      { id: 'personal', label: 'Perancangan BK — Personal', icon: '👤', color: '#1D4ED8', bg: '#EFF6FF', desc: 'Rancangan layanan BK untuk pengembangan diri dan identitas personal siswa.' },
+      { id: 'sosial-bk', label: 'Perancangan BK — Sosial', icon: '👥', color: '#0369A1', bg: '#F0F9FF', desc: 'Rancangan layanan BK untuk kompetensi sosial dan hubungan interpersonal.' },
+      { id: 'akademik-bk', label: 'Perancangan BK — Akademik', icon: '📚', color: '#047857', bg: '#ECFDF5', desc: 'Rancangan layanan BK untuk peningkatan prestasi dan motivasi belajar.' },
+      { id: 'karir-bk', label: 'Perancangan BK — Karir', icon: '🎯', color: '#B45309', bg: '#FFFBEB', desc: 'Rancangan layanan BK untuk eksplorasi karir, minat bakat, dan perencanaan masa depan.' },
+    ];
+
+    const ASESMEN_SOAL = {
+      kognitif: [
+        { q: 'Saya merasa mudah memahami konsep baru yang diajarkan di sekolah', type: 'scale' },
+        { q: 'Saya mampu mengingat materi pelajaran dengan baik dalam jangka panjang', type: 'scale' },
+        { q: 'Saya dapat memecahkan masalah secara logis dan sistematis', type: 'scale' },
+        { q: 'Saya merasa mudah berkonsentrasi saat belajar di kelas', type: 'scale' },
+        { q: 'Saya mampu menganalisis informasi dari berbagai sumber', type: 'scale' },
+        { q: 'Mata pelajaran apa yang paling mudah kamu pahami?', type: 'text' },
+        { q: 'Apa strategi belajar yang paling efektif menurutmu?', type: 'text' },
+      ],
+      sosem: [
+        { q: 'Saya mampu mengelola emosi saya dengan baik saat marah atau sedih', type: 'scale' },
+        { q: 'Saya merasa nyaman berinteraksi dengan teman-teman sebaya', type: 'scale' },
+        { q: 'Saya peduli terhadap perasaan orang lain (empati)', type: 'scale' },
+        { q: 'Saya mampu menyelesaikan konflik dengan cara yang damai', type: 'scale' },
+        { q: 'Saya merasa diterima dan dihargai di lingkungan sekolah', type: 'scale' },
+        { q: 'Ceritakan perasaan yang paling sering kamu rasakan di sekolah', type: 'text' },
+        { q: 'Bagaimana cara kamu mengatasi stres atau tekanan?', type: 'text' },
+      ],
+      moral: [
+        { q: 'Saya selalu bersikap jujur meskipun tidak ada yang melihat', type: 'scale' },
+        { q: 'Saya menghormati perbedaan pendapat dan keyakinan orang lain', type: 'scale' },
+        { q: 'Saya bertanggung jawab atas kesalahan yang saya lakukan', type: 'scale' },
+        { q: 'Saya peduli terhadap lingkungan dan ketertiban sekolah', type: 'scale' },
+        { q: 'Saya mempertimbangkan dampak tindakan saya terhadap orang lain', type: 'scale' },
+        { q: 'Nilai atau prinsip apa yang paling kamu pegang dalam hidup?', type: 'text' },
+      ],
+      fisik: [
+        { q: 'Saya rutin berolahraga minimal 3 kali seminggu', type: 'scale' },
+        { q: 'Saya tidur cukup (7–9 jam) setiap malam', type: 'scale' },
+        { q: 'Saya makan teratur dengan gizi yang seimbang', type: 'scale' },
+        { q: 'Saya jarang mengalami sakit atau kelelahan berlebihan', type: 'scale' },
+        { q: 'Saya tidak memiliki kebiasaan buruk seperti begadang atau merokok', type: 'scale' },
+        { q: 'Adakah kondisi kesehatan fisik yang perlu perhatian khusus?', type: 'text' },
+      ],
+      'gaya-belajar': [
+        { q: 'Saya lebih mudah belajar dengan melihat gambar, diagram, atau video', type: 'scale' },
+        { q: 'Saya lebih mudah belajar dengan mendengarkan penjelasan lisan', type: 'scale' },
+        { q: 'Saya lebih mudah belajar dengan praktik langsung atau gerakan fisik', type: 'scale' },
+        { q: 'Saya suka membuat catatan berwarna atau mind map', type: 'scale' },
+        { q: 'Saya lebih suka belajar sendiri daripada berkelompok', type: 'scale' },
+        { q: 'Deskripsikan suasana belajar ideal yang membuatmu paling fokus', type: 'text' },
+      ],
+      perbedaan: [
+        { q: 'Saya mengenal kekuatan dan kelemahan diri saya dengan baik', type: 'scale' },
+        { q: 'Saya memiliki bakat atau kemampuan khusus yang menonjol', type: 'scale' },
+        { q: 'Saya merasa berbeda dengan kebanyakan teman dalam hal minat', type: 'scale' },
+        { q: 'Saya percaya diri dengan identitas dan kepribadian saya', type: 'scale' },
+        { q: 'Sebutkan 3 kekuatan atau bakat yang kamu miliki', type: 'text' },
+        { q: 'Apa yang membuat kamu berbeda dari teman-temanmu?', type: 'text' },
+      ],
+      sosbud: [
+        { q: 'Keluarga saya sangat mendukung pendidikan dan cita-cita saya', type: 'scale' },
+        { q: 'Saya merasa nyaman dengan lingkungan tempat tinggal saya', type: 'scale' },
+        { q: 'Nilai-nilai budaya keluarga saya tidak bertentangan dengan kehidupan sekolah', type: 'scale' },
+        { q: 'Saya memiliki akses yang cukup terhadap sumber belajar di rumah', type: 'scale' },
+        { q: 'Bagaimana kondisi keluarga mempengaruhi semangat belajarmu?', type: 'text' },
+        { q: 'Adakah hambatan dari lingkungan sosial yang mempengaruhi pendidikanmu?', type: 'text' },
+      ],
+      abk: [
+        { q: 'Saya mengalami kesulitan membaca atau memahami teks', type: 'scale' },
+        { q: 'Saya mengalami kesulitan dalam berhitung atau matematika', type: 'scale' },
+        { q: 'Saya sulit berkonsentrasi dalam jangka waktu lama', type: 'scale' },
+        { q: 'Saya mengalami kesulitan dalam berkomunikasi secara verbal', type: 'scale' },
+        { q: 'Saya membutuhkan pendampingan khusus dalam proses belajar', type: 'scale' },
+        { q: 'Jelaskan kebutuhan khusus yang kamu miliki dan dukungan yang dibutuhkan', type: 'text' },
+        { q: 'Apakah kamu sudah mendapatkan diagnosis dari tenaga ahli?', type: 'choice', opts: ['Sudah, dengan diagnosis resmi', 'Sudah, secara informal', 'Belum pernah diperiksa', 'Tidak ada kebutuhan khusus'] },
+      ],
+      personal: [
+        { q: 'Saya memiliki tujuan hidup yang jelas', type: 'scale' },
+        { q: 'Saya mampu mengambil keputusan secara mandiri', type: 'scale' },
+        { q: 'Saya merasa puas dengan perkembangan diri saya saat ini', type: 'scale' },
+        { q: 'Saya memiliki hobi atau kegiatan yang saya minati di luar akademik', type: 'scale' },
+        { q: 'Apa tujuan hidup jangka panjang yang ingin kamu capai?', type: 'text' },
+        { q: 'Aspek diri apa yang ingin kamu tingkatkan?', type: 'text' },
+      ],
+      'sosial-bk': [
+        { q: 'Saya mudah bergaul dan membina persahabatan yang baik', type: 'scale' },
+        { q: 'Saya mampu bekerja sama dalam tim dengan baik', type: 'scale' },
+        { q: 'Saya dapat menyampaikan pendapat dengan asertif tanpa menyinggung', type: 'scale' },
+        { q: 'Saya memiliki teman dekat yang bisa dipercaya', type: 'scale' },
+        { q: 'Bagaimana hubunganmu dengan guru-guru di sekolah?', type: 'text' },
+        { q: 'Adakah masalah sosial yang saat ini sedang kamu hadapi?', type: 'text' },
+      ],
+      'akademik-bk': [
+        { q: 'Saya memiliki motivasi yang tinggi untuk berprestasi di sekolah', type: 'scale' },
+        { q: 'Saya memiliki jadwal dan rutinitas belajar yang teratur', type: 'scale' },
+        { q: 'Saya aktif bertanya dan berdiskusi di kelas', type: 'scale' },
+        { q: 'Saya merasa pelajaran di sekolah relevan dengan masa depan saya', type: 'scale' },
+        { q: 'Apa target akademik yang ingin kamu capai semester ini?', type: 'text' },
+        { q: 'Apa hambatan terbesar dalam belajarmu saat ini?', type: 'text' },
+      ],
+      'karir-bk': [
+        { q: 'Saya sudah memiliki gambaran tentang karir atau profesi impian saya', type: 'scale' },
+        { q: 'Saya mengetahui langkah-langkah untuk mencapai karir yang saya inginkan', type: 'scale' },
+        { q: 'Saya aktif mencari informasi tentang pilihan karir dan perguruan tinggi', type: 'scale' },
+        { q: 'Keluarga saya mendukung pilihan karir saya', type: 'scale' },
+        { q: 'Profesi atau karir apa yang paling kamu impikan?', type: 'text' },
+        { q: 'Apa rencana konkret kamu setelah lulus sekolah?', type: 'text' },
+      ],
+    };
+
+    let asesmenActive = null; // holds current asesmen being filled
+
+    // ── ASESMEN ADMIN
+    function renderAsesmenAdmin(el) {
+      const stats = [
+        { icon: '📋', label: 'Total Asesmen', val: '12', sub: 'Aktif & Draft', bg: '#EEF2FF', color: '#4F46E5' },
+        { icon: '✅', label: 'Sudah Diisi Siswa', val: '847', sub: 'dari 1.200 siswa', bg: '#ECFDF5', color: '#059669' },
+        { icon: '⏳', label: 'Belum Diisi', val: '353', sub: 'perlu perhatian', bg: '#FFFBEB', color: '#D97706' },
+        { icon: '📊', label: 'Tingkat Pengisian', val: '70.6%', sub: '↑ 5% dari bulan lalu', bg: '#ECFEFF', color: '#0891B2' },
+      ];
+      el.innerHTML = `
+<div class="page-header">
+  <div><h1 class="page-title">Kelola Asesmen</h1><p class="page-desc">Buat dan kelola instrumen asesmen untuk perancangan layanan BK</p></div>
+  <button class="btn btn-primary" onclick="modalTambahAsesmen()">＋ Buat Asesmen Baru</button>
+</div>
+<div class="grid-4" style="margin-bottom:24px">
+  ${stats.map(s => `<div class="stat-card"><div class="stat-icon" style="background:${s.bg};color:${s.color};font-size:1.3rem">${s.icon}</div><div><div class="stat-label">${s.label}</div><div class="stat-value">${s.val}</div><div class="stat-sub">${s.sub}</div></div></div>`).join('')}
+</div>
+
+<div style="margin-bottom:16px">
+  <h2 style="font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;margin-bottom:14px">Kategori Asesmen</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+    ${ASESMEN_KATEGORI.map(k => `
+    <div class="card" style="cursor:default;transition:all .2s;border-left:4px solid ${k.color}">
+      <div class="card-body" style="padding:16px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:1.3rem">${k.icon}</span>
+            <span style="font-family:'Sora',sans-serif;font-size:.82rem;font-weight:700;color:var(--text)">${k.label}</span>
+          </div>
+          <span class="badge" style="background:${k.bg};color:${k.color};font-size:.65rem">${(ASESMEN_SOAL[k.id] || []).length} soal</span>
+        </div>
+        <p style="font-size:.74rem;color:var(--text2);margin-bottom:12px;line-height:1.5">${k.desc}</p>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary btn-sm" onclick="modalEditAsesmen('${k.id}')">✏️ Edit</button>
+          <button class="btn btn-outline btn-sm" onclick="modalPreviewAsesmen('${k.id}')">👁 Preview</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--red)" onclick="showToast('🗑️ Asesmen ${k.label.substring(0, 20)} dihapus')">🗑️</button>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>
+</div>
+
+<div class="card" style="margin-top:24px">
+  <div class="card-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h3 style="font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700">Rekap Pengisian per Siswa</h3>
+      <div class="toolbar" style="margin:0">
+        <div class="search-bar"><span>🔍</span><input placeholder="Cari siswa..." style="background:transparent;border:none;outline:none;font-family:'sans',sans-serif;font-size:.82rem;flex:1"></div>
+        <select class="form-control" style="width:130px"><option>Semua Kelas</option><option>XI IPA 2</option><option>X IPS 1</option></select>
+      </div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nama Siswa</th><th>Kelas</th><th>Asesmen Diisi</th><th>Belum Diisi</th><th>Progres</th><th>Aksi</th></tr></thead>
+      <tbody>
+        ${[
+          ['Ahmad Fauzi', 'XI IPA 2', 9, 3], ['Dewi Ayu', 'X IPS 1', 7, 5],
+          ['Rizky Pratama', 'XI IPS 2', 12, 0], ['Siti Nurhaliza', 'XII IPA 1', 5, 7],
+          ['Budi Gunawan', 'XI IPS 3', 10, 2],
+        ].map(([n, k, done, todo]) => `<tr>
+          <td><span style="font-weight:600;font-family:'Sora',sans-serif">${n}</span></td>
+          <td>${badge('badge-gray', k)}</td>
+          <td><span style="color:var(--green);font-weight:700">${done}</span></td>
+          <td><span style="color:${todo > 0 ? 'var(--amber)' : 'var(--green)'};font-weight:700">${todo}</span></td>
+          <td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:${Math.round(done / (done + todo) * 100)}%;background:var(--primary)"></div></div><span style="font-size:.72rem;font-weight:700;color:var(--text2);width:30px">${Math.round(done / (done + todo) * 100)}%</span></div></td>
+          <td><button class="btn btn-ghost btn-sm" onclick="showToast('📊 Laporan asesmen ${n}')">📊 Laporan</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>
+  </div>
+</div>`;
+    }
+
+    function modalTambahAsesmen() {
+      showModal('Buat Asesmen Baru', `
+<div class="form-group"><label class="form-label">Nama Asesmen</label><input class="form-control" placeholder="Contoh: Asesmen Kognitif Semester Genap"></div>
+<div class="form-group"><label class="form-label">Kategori</label>
+  <select class="form-control">
+    ${ASESMEN_KATEGORI.map(k => `<option value="${k.id}">${k.icon} ${k.label}</option>`).join('')}
+  </select>
+</div>
+<div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-control" placeholder="Tujuan dan keterangan asesmen ini..."></textarea></div>
+<div class="form-group"><label class="form-label">Sasaran Kelas</label>
+  <select class="form-control"><option>Semua Kelas</option><option>Kelas X</option><option>Kelas XI</option><option>Kelas XII</option></select>
+</div>
+<div class="form-group"><label class="form-label">Batas Waktu Pengisian</label><input type="date" class="form-control"></div>
+<div style="background:var(--primary-light);border-radius:var(--radius-sm);padding:12px;font-size:.78rem;color:var(--primary)">
+  💡 Setelah asesmen dibuat, Anda dapat menambah atau mengedit pertanyaan melalui menu Edit.
+</div>`, 'Buat Asesmen');
+    }
+
+    function modalEditAsesmen(id) {
+      const kat = ASESMEN_KATEGORI.find(k => k.id === id);
+      const soal = ASESMEN_SOAL[id] || [];
+      showModal(`Edit Asesmen: ${kat.icon} ${kat.label}`, `
+<div style="display:flex;flex-direction:column;gap:14px">
+  ${fg('Nama Asesmen', 'text', '', kat.label)}
+  ${fg('Deskripsi', 'textarea', '', kat.desc)}
+  <div>
+    <div style="font-family:'Sora',sans-serif;font-size:.78rem;font-weight:700;margin-bottom:10px;color:var(--text2)">DAFTAR PERTANYAAN (${soal.length})</div>
+    <div style="display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto">
+      ${soal.map((s, i) => `<div style="display:flex;align-items:flex-start;gap:8px;padding:10px;background:var(--bg);border-radius:var(--radius-sm)">
+        <span style="font-family:'Sora',sans-serif;font-size:.7rem;font-weight:700;color:var(--text3);min-width:20px;margin-top:2px">${i + 1}.</span>
+        <span style="font-size:.8rem;color:var(--text);flex:1">${s.q}</span>
+        <span class="badge badge-gray">${s.type === 'scale' ? 'Skala' : 's.type==='choice'?'Pilihan':'Teks'}</span>
+      < button class= "btn btn-ghost btn-sm" style = "padding:2px 6px" onclick = "showToast('✏️ Edit soal ${i+1}')" >✏️</button >
+      </div > `).join('')}
+    </div>
+    <button class="btn btn-outline btn-sm" style="margin-top:10px" onclick="showToast('✅ Pertanyaan baru ditambahkan!')">＋ Tambah Pertanyaan</button>
+  </div>
+</div>`, 'Simpan Perubahan');
+    }
+
+    function modalPreviewAsesmen(id) {
+      const kat = ASESMEN_KATEGORI.find(k => k.id === id);
+      const soal = (ASESMEN_SOAL[id] || []).slice(0, 3);
+      showModal(`Preview: ${kat.icon} ${kat.label}`, `
+<div style="font-size:.78rem;color:var(--text2);margin-bottom:14px;padding:10px;background:var(--bg);border-radius:var(--radius-sm)">${kat.desc}</div>
+<div style="font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;color:var(--text3);margin-bottom:8px">CONTOH 3 PERTANYAAN PERTAMA</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+  ${soal.map((s, i) => `<div style="padding:12px;background:var(--bg);border-radius:var(--radius-sm)">
+    <div style="font-size:.82rem;font-weight:600;margin-bottom:8px">${i + 1}. ${s.q}</div>
+    ${s.type === 'scale' ? `<div style="display:flex;gap:4px">${[1, 2, 3, 4, 5].map(n => `<div style="flex:1;height:32px;border-radius:var(--radius-sm);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text3)">${n}</div>`).join('')}</div><div style="display:flex;justify-content:space-between;margin-top:4px;font-size:.65rem;color:var(--text3)"><span>Sangat Tidak Setuju</span><span>Sangat Setuju</span></div>` : s.type === 'choice' ? `<div style="display:flex;flex-direction:column;gap:6px">${(s.opts || []).map(o => `<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer"><input type="radio" name="prev${i}"> ${o}</label>`).join('')}</div>` : `<textarea class="form-control" style="min-height:60px" placeholder="Tulis jawaban Anda di sini..."></textarea>`}
+  </div>`).join('')}
+</div>
+<div style="text-align:center;font-size:.75rem;color:var(--text3);margin-top:8px">...dan ${(ASESMEN_SOAL[id] || []).length - 3} pertanyaan lainnya</div>`, 'Tutup Preview');
+    }
+
+    // ── ASESMEN SISWA
+    function renderAsesmenSiswa(el) {
+      const statusMap = { kognitif: 'selesai', sosem: 'selesai', moral: 'belum', fisik: 'selesai', 'gaya-belajar': 'proses', perbedaan: 'belum', sosbud: 'belum', abk: 'belum', personal: 'selesai', 'sosial-bk': 'belum', 'akademik-bk': 'proses', 'karir-bk': 'belum' };
+      const done = Object.values(statusMap).filter(v => v === 'selesai').length;
+      const total = Object.keys(statusMap).length;
+      el.innerHTML = `
+<div class="page-header"><div><h1 class="page-title">Asesmen Saya</h1><p class="page-desc">Lengkapi semua asesmen untuk mendapatkan layanan BK yang lebih personal</p></div></div>
+
+<div class="card" style="margin-bottom:24px;background:linear-gradient(135deg,#4F46E5 0%,#7C3AED 100%);border:none">
+  <div class="card-body" style="display:flex;align-items:center;gap:24px;color:white">
+    <div style="font-size:2.5rem">📊</div>
+    <div style="flex:1">
+      <div style="font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;margin-bottom:6px">Progres Pengisian Asesmen</div>
+      <div class="progress-bar" style="background:rgba(255,255,255,.2);height:8px;margin-bottom:6px"><div class="progress-fill" style="width:${Math.round(done / total * 100)}%;background:white"></div></div>
+      <div style="font-size:.78rem;opacity:.85">${done} dari ${total} asesmen selesai diisi (${Math.round(done / total * 100)}%)</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-family:'Sora',sans-serif;font-size:2.2rem;font-weight:800">${Math.round(done / total * 100)}%</div>
+      <div style="font-size:.72rem;opacity:.75">Lengkap</div>
+    </div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+  ${ASESMEN_KATEGORI.map(k => {
+        const st = statusMap[k.id] || 'belum';
+        const stBadge = st === 'selesai' ? `<span class="badge badge-green">✅ Selesai</span>` : st === 'proses' ? `<span class="badge badge-amber">🔄 Lanjutkan</span>` : `<span class="badge badge-gray">Belum Diisi</span>`;
+        const btnLabel = st === 'selesai' ? '👁 Lihat Hasil' : st === 'proses' ? '🔄 Lanjutkan' : '✏️ Isi Sekarang';
+        const btnCls = st === 'selesai' ? 'btn-outline' : 'btn-primary';
+        return `<div class="card" style="border-left:4px solid ${k.color};transition:all .2s" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div class="card-body" style="padding:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:1.4rem">${k.icon}</span>
+            <span style="font-family:'Sora',sans-serif;font-size:.82rem;font-weight:700">${k.label}</span>
+          </div>
+          ${stBadge}
+        </div>
+        <p style="font-size:.74rem;color:var(--text2);margin-bottom:12px;line-height:1.5">${k.desc}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:.7rem;color:var(--text3)">${(ASESMEN_SOAL[k.id] || []).length} pertanyaan · ~${Math.ceil((ASESMEN_SOAL[k.id] || []).length * 1.5)} menit</span>
+          <button class="btn ${btnCls} btn-sm" onclick="bukaAsesmenSiswa('${k.id}')">${btnLabel}</button>
+        </div>
+      </div>
+    </div>`;
+      }).join('')}
+</div>`;
+    }
+
+    function bukaAsesmenSiswa(id) {
+      asesmenActive = id;
+      const kat = ASESMEN_KATEGORI.find(k => k.id === id);
+      const soal = ASESMEN_SOAL[id] || [];
+      const el = document.getElementById('pageContent');
+      document.getElementById('topTitle').textContent = `Asesmen: ${kat.label}`;
+      el.innerHTML = `
+<div class="page-header">
+  <div>
+    <h1 class="page-title">${kat.icon} ${kat.label}</h1>
+    <p class="page-desc">${kat.desc}</p>
+  </div>
+  <button class="btn btn-ghost" onclick="navigate('asesmen-siswa')">← Kembali</button>
+</div>
+
+<div class="card" style="margin-bottom:20px;background:${kat.bg};border-color:${kat.color}20">
+  <div class="card-body" style="padding:14px 18px;display:flex;align-items:center;gap:14px">
+    <span style="font-size:1.5rem">${kat.icon}</span>
+    <div>
+      <div style="font-family:'Sora',sans-serif;font-size:.82rem;font-weight:700;color:${kat.color}">Petunjuk Pengisian</div>
+      <div style="font-size:.76rem;color:var(--text2)">Jawab semua pertanyaan dengan jujur. Hasil asesmen bersifat <strong>rahasia</strong> dan hanya digunakan untuk merancang layanan BK yang sesuai untukmu.</div>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:720px">
+  <div style="display:flex;flex-direction:column;gap:18px" id="asesmenForm">
+    ${soal.map((s, i) => `<div class="card" id="soal-${i}">
+      <div class="card-body" style="padding:18px">
+        <div style="display:flex;gap:10px;margin-bottom:12px">
+          <div style="width:26px;height:26px;border-radius:50%;background:${kat.bg};color:${kat.color};font-family:'Sora',sans-serif;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">${i + 1}</div>
+          <p style="font-size:.88rem;font-weight:600;color:var(--text);line-height:1.5">${s.q}</p>
+        </div>
+        ${s.type === 'scale' ? `
+        <div>
+          <div style="display:flex;gap:6px;margin-bottom:6px">
+            ${[1, 2, 3, 4, 5].map(n => `<div onclick="selectScale(this,${i})" data-val="${n}" style="flex:1;height:40px;border-radius:var(--radius-sm);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;color:var(--text2);transition:all .15s" onmouseover="this.style.borderColor='${kat.color}';this.style.background='${kat.bg}'" onmouseout="if(!this.classList.contains('sel')){this.style.borderColor='';this.style.background=''}">${n}</div>`).join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.68rem;color:var(--text3)"><span>Sangat Tidak Setuju</span><span>Netral</span><span>Sangat Setuju</span></div>
+        </div>`: s.type === 'choice' ? `
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${(s.opts || []).map((o, j) => `<label style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--radius-sm);border:1.5px solid var(--border);cursor:pointer;font-size:.82rem;transition:all .15s" onmouseover="this.style.borderColor='${kat.color}';this.style.background='${kat.bg}'" onmouseout="this.style.borderColor='';this.style.background=''"><input type="radio" name="q${i}" style="accent-color:${kat.color}"> ${o}</label>`).join('')}
+        </div>`: `
+        <textarea class="form-control" style="min-height:80px" placeholder="Tulis jawabanmu di sini dengan jujur..."></textarea>`}
+      </div>
+    </div>`).join('')}
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding:16px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border)">
+    <div style="font-size:.78rem;color:var(--text2)">✍️ Pastikan semua pertanyaan sudah dijawab sebelum mengirim</div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" onclick="navigate('asesmen-siswa')">Simpan & Lanjutkan Nanti</button>
+      <button class="btn btn-primary" onclick="submitAsesmen('${id}')">✅ Kirim Jawaban</button>
+    </div>
+  </div>
+</div>`;
+    }
+
+    function selectScale(el, soalIdx) {
+      const wrap = el.parentElement;
+      wrap.querySelectorAll('[data-val]').forEach(b => {
+        b.classList.remove('sel');
+        b.style.borderColor = '';
+        b.style.background = '';
+        b.style.color = '';
+      });
+      const kat = ASESMEN_KATEGORI.find(k => k.id === asesmenActive);
+      el.classList.add('sel');
+      el.style.borderColor = kat ? kat.color : 'var(--primary)';
+      el.style.background = kat ? kat.bg : 'var(--primary-light)';
+      el.style.color = kat ? kat.color : 'var(--primary)';
+    }
+
+    function submitAsesmen(id) {
+      const kat = ASESMEN_KATEGORI.find(k => k.id === id);
+      showToast(`✅ Asesmen "${kat.label}" berhasil dikirim! Terima kasih sudah mengisi.`);
+      setTimeout(() => navigate('asesmen-siswa'), 800);
+    }
+
+
+    document.getElementById('modalWrap').innerHTML = `
+<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">${title}</span><button class="btn btn-ghost btn-icon" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">${bodyHTML}</div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="closeModal();showToast('✅ Data berhasil disimpan!')">${btnLabel || 'Simpan'}</button></div>
+  </div>
+</div>`;
+}
+
+    function closeModal() { document.getElementById('modalWrap').innerHTML = ''; }
+
+    // ── TOAST
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.style.cssText = 'position:fixed;bottom:28px;right:28px;background:#0F172A;color:#fff;padding:12px 18px;border-radius:10px;font-size:.82rem;font-family:Sora,sans-serif;font-weight:600;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:tin .2s ease;max-width:340px;line-height:1.5';
+      t.textContent = msg;
+      document.head.insertAdjacentHTML('beforeend', '<style>@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}</style>');
+      document.body.appendChild(t);
+      setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 350); }, 3000);
+    }
+
+    // ── CHIP TOGGLE
+    document.addEventListener('click', e => {
+      if (e.target.classList.contains('chip')) {
+        const grp = e.target.closest('.chip-group');
+        if (grp) { grp.querySelectorAll('.chip').forEach(c => c.classList.remove('active')); e.target.classList.add('active'); }
+      }
+    });
+
+    // ── INIT
+    document.querySelector('.role-chip').click();
+  </script>
+</body>
+
+</html>
