@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk - E-BK LaPanrita</title>
+    <title>Masuk - E-BK </title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/login-custom.css') }}">
 </head>
+
 <body>
     <div class="login-container">
         <!-- Left Side: Illustration & Branding -->
         <div class="login-left">
-            <h1>E-BK<br>LaPanrita</h1>
-            <p>Sistem Informasi Layanan Bimbingan Konseling Berbasis Real-time. Hadir untuk mendampingi setiap langkah perkembangan siswa.</p>
-            <img src="{{ asset('img/login_illust.png') }}" alt="Counseling Illustration">
+            <h1>E-BK<br></h1>
+            <p>Sistem Informasi Layanan Bimbingan Konseling Berbasis Real-time. Hadir untuk mendampingi setiap langkah
+                perkembangan siswa.</p>
+
         </div>
 
         <!-- Right Side: Login Form -->
@@ -28,9 +31,10 @@
                 @csrf
                 <div class="form-group">
                     <label for="email">Email atau NIS/NIP</label>
-                    <input type="text" name="email" id="email" placeholder="Masukkan email anda" required autofocus value="{{ old('email') }}">
+                    <input type="text" name="email" id="email" placeholder="Masukkan email anda" required autofocus
+                        value="{{ old('email') }}">
                 </div>
-                
+
                 <div class="form-group">
                     <label for="password">Kata Sandi</label>
                     <input type="password" name="password" id="password" placeholder="••••••••" required>
@@ -65,7 +69,8 @@
             </div>
 
             <p style="margin-top: 30px; text-align: center; color: #888; font-size: 13px;">
-                Tahun Pelajaran 2025/2026 · <a href="#" style="color: var(--primary); font-weight: 700; text-decoration: none;">Hubungi Admin</a>
+                Tahun Pelajaran 2025/2026 · <a href="#"
+                    style="color: var(--primary); font-weight: 700; text-decoration: none;">Hubungi Admin</a>
             </p>
         </div>
     </div>
@@ -74,13 +79,13 @@
         function fillLogin(email, password) {
             document.getElementById('email').value = email;
             document.getElementById('password').value = password;
-            
+
             // Add a small visual feedback
             const btn = event.currentTarget;
             const originalText = btn.innerHTML;
             btn.style.background = '#0d7c66';
             btn.style.color = 'white';
-            
+
             setTimeout(() => {
                 btn.style.background = '';
                 btn.style.color = '';
@@ -88,4 +93,5 @@
         }
     </script>
 </body>
+
 </html>

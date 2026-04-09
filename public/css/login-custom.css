@@ -190,6 +190,40 @@ body {
     border-color: var(--primary);
 }
 
+.btn-secondary-auth {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.btn-secondary-auth:hover {
+    background: rgba(13, 124, 102, 0.05);
+}
+
+.auth-footer-text {
+    margin-top: 25px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+}
+
+.auth-footer-text a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
 @media (max-width: 850px) {
     .login-container { flex-direction: column; max-width: 500px; }
     .login-left { display: none; }

@@ -12,8 +12,6 @@ use App\Http\Controllers\EBK\PengaturanController;
 use App\Http\Controllers\EBK\NotificationController;
 use App\Http\Controllers\EBK\HakAksesController;
 use App\Http\Controllers\EBK\AsesmenController;
-use App\Http\Controllers\EBK\ProfilController;
-use App\Http\Controllers\EBK\KelasController;
 
 Route::get('/', function () {
     return redirect()->route('ebk.dashboard');
@@ -42,15 +40,6 @@ Route::prefix('ebk')->name('ebk.')->middleware(['auth'])->group(function () {
         Route::put('/{user}', [UserController::class, 'update'])->name('update');
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
         Route::patch('/{user}/toggle-active', [UserController::class, 'toggleActive'])->name('toggle-active');
-    });
-
-    // ---- Manajemen Kelas (superadmin, admin) ----
-    Route::prefix('kelas')->name('kelas.')->middleware('role:superadmin,admin')->group(function () {
-        Route::get('/', [KelasController::class, 'index'])->name('index');
-        Route::post('/', [KelasController::class, 'store'])->name('store');
-        // Route::get('/{kelas}', [KelasController::class, 'show'])->name('show');
-        Route::put('/{kelas}', [KelasController::class, 'update'])->name('update');
-        Route::delete('/{kelas}', [KelasController::class, 'destroy'])->name('destroy');
     });
 
     // ---- Tiket Konsultasi (semua role kecuali superadmin mengatur) ----
@@ -125,16 +114,28 @@ Route::prefix('ebk')->name('ebk.')->middleware(['auth'])->group(function () {
     });
 
     // ---- Profil ----
-    Route::get('/profil', [ProfilController::class, 'index'])->name('profil');
-    Route::post('/profil', [ProfilController::class, 'update'])->name('profil.update');
-    Route::post('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password.update');
+    Route::get('/profil', function () {
+        return view('ebk.profil.index', ['user' => auth()->user()]);
+    })->name('profil');
+
+    Route::post('/profil', function (\Illuminate\Http\Request $request) {
+        $user = auth()->user();
+        $data = $request->validate([
+            'name'           => 'required|string|max:255',
+            'no_hp'          => 'nullable|string|max:20',
+            'spesialisasi'   => 'nullable|string|max:255',
+            'jam_konsultasi' => 'nullable|string|max:100',
+            'pendidikan'     => 'nullable|string|max:100',
+        ]);
+        $user->update($data);
+        return back()->with('success', 'Profil berhasil diperbarui.');
+    })->name('profil.update');
 
     // ---- Siswa: Ajukan Konsultasi (siswa only) ----
     Route::get('/ajukan', function () {
-        $user      = auth()->user();
-        $myGuru    = $user->kelas ? $user->kelas->guru : null;
+        $guruList  = \App\Models\User::where('role', 'guru')->where('is_active', true)->get();
         $layanans  = \App\Models\LayananKonseling::where('is_active', true)->get();
-        return view('ebk.ajukan.index', compact('myGuru', 'layanans'));
+        return view('ebk.ajukan.index', compact('guruList', 'layanans'));
     })->name('ajukan')->middleware('role:siswa');
 });
 

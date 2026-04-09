@@ -15,7 +15,7 @@ class User extends Authenticatable
 
     protected $fillable = [
         'name', 'email', 'password',
-        'role', 'nis_nip', 'kelas_id', 'no_hp', 'is_active',
+        'role', 'nis_nip', 'kelas', 'no_hp', 'is_active',
         'spesialisasi', 'jam_konsultasi', 'pendidikan',
     ];
 
@@ -68,16 +68,6 @@ class User extends Authenticatable
     public function ebkNotifications()
     {
         return $this->hasMany(EbkNotification::class, 'user_id');
-    }
-
-    public function kelas()
-    {
-        return $this->belongsTo(Kelas::class, 'kelas_id');
-    }
-
-    public function kelasMengampu()
-    {
-        return $this->hasMany(Kelas::class, 'guru_id');
     }
 
     public function isRole(string $role): bool

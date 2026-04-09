@@ -8,7 +8,6 @@ use App\Models\Ticket;
 use App\Models\ChatMessage;
 use App\Models\CatatanKonseling;
 use App\Models\PengaturanLembaga;
-use App\Models\Kelas;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -65,29 +64,13 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => now(),
         ]);
 
-        // ===== KELAS =====
-        $kelas1 = Kelas::create([
-            'name'    => 'XI IPA 1',
-            'guru_id' => $guru1->id,
-        ]);
-
-        $kelas2 = Kelas::create([
-            'name'    => 'XI IPA 2',
-            'guru_id' => $guru2->id,
-        ]);
-
-        $kelas3 = Kelas::create([
-            'name'    => 'X IPS 2',
-            'guru_id' => $guru2->id,
-        ]);
-
         $siswa1 = User::create([
             'name'     => 'Rafi Ahmad',
             'email'    => 'rafi@ebk.test',
             'password' => Hash::make('password123'),
             'role'     => 'siswa',
             'nis_nip'  => '2024003',
-            'kelas_id' => $kelas2->id,
+            'kelas'    => 'XI IPA 2',
             'is_active' => true,
             'email_verified_at' => now(),
         ]);
@@ -98,7 +81,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password123'),
             'role'     => 'siswa',
             'nis_nip'  => '2024001',
-            'kelas_id' => $kelas1->id,
+            'kelas'    => 'XI IPA 1',
             'is_active' => true,
             'email_verified_at' => now(),
         ]);
@@ -109,7 +92,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password123'),
             'role'     => 'siswa',
             'nis_nip'  => '2024002',
-            'kelas_id' => $kelas3->id,
+            'kelas'    => 'X IPS 2',
             'is_active' => true,
             'email_verified_at' => now(),
         ]);
@@ -120,7 +103,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password123'),
             'role'     => 'siswa',
             'nis_nip'  => '2024004',
-            'kelas_id' => $kelas1->id,
+            'kelas'    => 'XII IPA 1',
             'is_active' => true,
             'email_verified_at' => now(),
         ]);
@@ -131,7 +114,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password123'),
             'role'     => 'siswa',
             'nis_nip'  => '2024005',
-            'kelas_id' => $kelas1->id,
+            'kelas'    => 'X IPA 1',
             'is_active' => true,
             'email_verified_at' => now(),
         ]);
