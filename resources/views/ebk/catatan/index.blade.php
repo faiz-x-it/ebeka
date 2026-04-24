@@ -33,7 +33,7 @@
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <div>
           <h4 style="font-size: 16px;">{{ $c->judul }}</h4>
-          <div class="siswa"><i class="fas fa-user-circle"></i> {{ $c->siswa->name }} · {{ $c->siswa->kelas->name ?? '—' }}</div>
+          <div class="siswa"><i class="fas fa-user-circle"></i> {{ $c->siswa->name }} · {{ $c->siswa->dataKelas?->name ?? '—' }}</div>
         </div>
         <i class="fas fa-chevron-down" style="transition: transform .3s;" :style="activeCat === {{ $c->id }} ? 'transform: rotate(180deg)' : ''"></i>
       </div>
@@ -73,7 +73,7 @@
           <select name="siswa_id" required>
             <option value="">Pilih siswa...</option>
             @foreach($siswaList as $s)
-            <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->kelas->name ?? '—' }})</option>
+            <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->dataKelas?->name ?? '—' }})</option>
             @endforeach
           </select>
         </div>

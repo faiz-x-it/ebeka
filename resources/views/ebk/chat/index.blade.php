@@ -15,15 +15,21 @@
     @forelse($tickets as $t)
     <div class="chat-item {{ $activeTicket && $activeTicket->id === $t->id ? 'active' : '' }}"
          data-ticket-id="{{ $t->id }}"
-         onclick="selectTicket({{ $t->id }}, '{{ auth()->user()->isGuru() ? addslashes($t->siswa->name) : addslashes($t->guru->name) }}', '{{ $t->kode }}', '{{ $t->layanan->nama }}', '{{ $t->status }}')">
+         onclick="selectTicket({{ $t->id }}, '{{ auth()->user()->isGuru() ? addslashes($t->siswa ? $t->siswa->name : '(Kelompok)') : addslashes($t->guru->name) }}', '{{ $t->kode }}', '{{ $t->layanan->nama }}', '{{ $t->status }}')">
       <div class="chat-item-avatar">
-        {{ auth()->user()->isGuru() ? $t->siswa->initials() : $t->guru->initials() }}
+        {{ auth()->user()->isGuru() ? ($t->siswa ? $t->siswa->initials() : 'G') : $t->guru->initials() }}
       </div>
       <div class="chat-item-info">
-        <h4>{{ auth()->user()->isGuru() ? $t->siswa->name : $t->guru->name }}</h4>
+        <h4>
+          {{ auth()->user()->isGuru() ? ($t->is_anonymous ? 'Anonim (Siswa)' : ($t->siswa ? $t->siswa->name : '(Room Kelompok)')) : $t->guru->name }}
+          @if($t->is_anonymous)<i class="fas fa-user-secret" style="color:var(--muted);font-size:12px;margin-left:4px" title="Tiket Anonim"></i>@endif
+        </h4>
         <p>{{ $t->kode }} · {{ $t->layanan->nama ?? '' }}</p>
-        <div style="margin-top:3px">
+        <div style="margin-top:3px;display:flex;align-items:center;gap:4px">
           <span class="badge {{ $t->badge_class }}" style="font-size:10px">{{ $t->status_label }}</span>
+          @if($t->layanan->jenis === 'kelompok')
+            <span class="badge badge-info" style="font-size:10px">Kelompok</span>
+          @endif
         </div>
       </div>
     </div>
@@ -37,26 +43,58 @@
     @if($activeTicket)
     <div class="chat-header">
       <div class="chat-item-avatar" id="chat-hdr-avatar">
-        {{ auth()->user()->isGuru() ? $activeTicket->siswa->initials() : $activeTicket->guru->initials() }}
+        {{ auth()->user()->isGuru() ? ($activeTicket->siswa ? $activeTicket->siswa->initials() : 'G') : $activeTicket->guru->initials() }}
       </div>
       <div>
-        <h3 id="chat-hdr-name">{{ auth()->user()->isGuru() ? $activeTicket->siswa->name : $activeTicket->guru->name }}</h3>
-        <p id="chat-hdr-sub">{{ $activeTicket->kode }} · {{ $activeTicket->layanan->nama }}</p>
+        <h3 id="chat-hdr-name">{{ auth()->user()->isGuru() ? ($activeTicket->is_anonymous ? 'Siswa (Anonim)' : ($activeTicket->siswa ? $activeTicket->siswa->name : '(Room Kelompok)')) : $activeTicket->guru->name }}</h3>
+        <p id="chat-hdr-sub">
+          {{ $activeTicket->kode }} · {{ $activeTicket->layanan->nama }}
+          @if($activeTicket->is_anonymous) · <span class="badge badge-warning" style="font-size:10px">RAHASIA/ANONIM</span> @endif
+        </p>
       </div>
-      @if(auth()->user()->isGuru() && $activeTicket->status !== 'selesai')
-      <div style="margin-left:auto;display:flex;gap:8px">
-        <button class="btn btn-gold btn-sm" onclick="openModal('modal-selesaikan-chat')">
-          <i class="fas fa-check-double"></i> Selesaikan
-        </button>
-        <a href="{{ route('ebk.catatan.index') }}" class="btn btn-secondary btn-sm">
-          <i class="fas fa-notes-medical"></i> Catat
-        </a>
+
+      @if($activeTicket->layanan->jenis === 'kelompok')
+      <div style="margin-left:20px;padding:4px 12px;background:var(--cream);border-radius:20px;font-size:12px">
+        <i class="fas fa-users" style="margin-right:4px"></i> {{ $activeTicket->members()->count() }} Anggota
       </div>
       @endif
+
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        @if($activeTicket->layanan->jenis === 'kelompok')
+          @if(auth()->user()->isGuru() || auth()->user()->isAdmin())
+            <button class="btn btn-primary btn-sm" onclick="openModal('modal-tambah-anggota')" title="Tambah Anggota Langsung">
+              <i class="fas fa-user-plus"></i> Tambah
+            </button>
+          @endif
+          @if($activeTicket->invite_code)
+            <button class="btn btn-secondary btn-sm" onclick="copyInviteLink('{{ route('ebk.tickets.join-group', $activeTicket->invite_code) }}')" title="Salin Link Undangan">
+              <i class="fas fa-link"></i> Link Join
+            </button>
+          @endif
+        @endif
+
+        @if(auth()->user()->isGuru() && $activeTicket->status !== 'selesai')
+          <button class="btn btn-gold btn-sm" onclick="openModal('modal-selesaikan-chat')">
+            <i class="fas fa-check-double"></i> Selesaikan
+          </button>
+          <a href="{{ route('ebk.catatan.index') }}" class="btn btn-secondary btn-sm">
+            <i class="fas fa-notes-medical"></i> Catat
+          </a>
+        @endif
+      </div>
     </div>
 
     <div class="chat-messages" id="chat-messages">
-      <div class="info-box" style="margin-bottom:8px"><i class="fas fa-shield-alt"></i><span>Percakapan ini bersifat rahasia dan hanya dapat dilihat oleh pihak yang terlibat.</span></div>
+      <div class="info-box" style="margin-bottom:8px">
+        <i class="fas fa-shield-alt"></i>
+        <span>
+          @if($activeTicket->is_anonymous)
+            <b>Layanan Anonim:</b> Pesan yang kamu kirim kepada Guru BK tidak akan tersimpan di riwayat chatmu demi privasi.
+          @else
+            Percakapan ini bersifat rahasia dan hanya dapat dilihat oleh pihak yang terlibat.
+          @endif
+        </span>
+      </div>
       @foreach($messages as $msg)
       <div class="msg {{ $msg->sender_id === auth()->id() ? 'sent' : 'received' }}">
         <div class="msg-avatar">{{ $msg->sender->initials() }}</div>
@@ -102,6 +140,31 @@
     </form>
   </div>
 </div>
+
+<!-- Modal Tambah Anggota (Group) -->
+@if($activeTicket && $activeTicket->layanan->jenis === 'kelompok')
+<div class="modal-overlay" id="modal-tambah-anggota">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header"><h3>Tambah Anggota Kelompok</h3><button class="modal-close" onclick="closeModal('modal-tambah-anggota')">✕</button></div>
+    <form method="POST" action="{{ route('ebk.tickets.add-member', $activeTicket) }}">
+      @csrf
+      <div class="field-group">
+        <label>Pilih Siswa</label>
+        <select name="user_id" class="form-control" required>
+            <option value="">-- Pilih Siswa --</option>
+            @foreach($siswaList as $s)
+                <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->nis_nip }})</option>
+            @endforeach
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-tambah-anggota')">Batal</button>
+        <button type="submit" class="btn btn-primary">Tambahkan</button>
+      </div>
+    </form>
+  </div>
+</div>
+@endif
 
 @push('scripts')
 <script>
@@ -211,6 +274,32 @@ function updateSidebarSnippet(ticketId, text) {
 // Select different ticket (reload page)
 function selectTicket(id, name, kode, layanan, status) {
   window.location.href = '{{ route("ebk.chat.index") }}?ticket=' + id;
+}
+
+function copyInviteLink(link) {
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(link).then(() => {
+            alert('Link undangan berhasil disalin!');
+        });
+    } else {
+        // Fallback for non-secure context or incompatible browsers
+        let textArea = document.createElement("textarea");
+        textArea.value = link;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        textArea.style.top = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            alert('Link undangan berhasil disalin! (Fallback)');
+        } catch (err) {
+            console.error('Unable to copy', err);
+            prompt('Gagal menyalin otomatis. Silakan salin link berikut:', link);
+        }
+        document.body.removeChild(textArea);
+    }
 }
 </script>
 @endpush

@@ -28,7 +28,7 @@
           @forelse($rekapSiswa as $r)
           <tr>
             <td><b>{{ $r->name }}</b></td>
-            <td>{{ $r->kelas ?? '—' }}</td>
+            <td>{{ $r->dataKelas?->name ?? '—' }}</td>
             <td><span class="badge badge-info">{{ $r->total_kasus }}</span></td>
             <td><span class="badge badge-success">{{ $r->selesai }}</span></td>
             <td>
@@ -58,7 +58,7 @@
         <tbody>
           @forelse($rekapKelas as $r)
           <tr>
-            <td><b>{{ $r->kelas }}</b></td>
+            <td><b>{{ $r->name }}</b></td>
             <td>{{ $r->total_siswa }}</td>
             <td>{{ $r->pernah_konsultasi }}</td>
             <td>{{ $r->total_kasus }}</td>

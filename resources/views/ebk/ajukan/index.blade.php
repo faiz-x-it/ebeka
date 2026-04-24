@@ -51,11 +51,14 @@
       <div class="card-header"><div class="card-title">Pilih Jenis Layanan Konseling</div></div>
       <div class="grid-3" style="margin-bottom:20px">
         @foreach($layanans as $l)
-        <div id="layanan-opt-{{ $l->id }}" onclick="selectLayanan({{ $l->id }})"
+        <div id="layanan-opt-{{ $l->id }}" onclick="selectLayanan({{ $l->id }}, {{ $l->allow_anonymous ? 1 : 0 }}, '{{ $l->jenis }}')"
              style="border:2px solid var(--cream-dark);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:center;transition:all .2s">
           <i class="fas {{ $l->icon }}" style="font-size:28px;color:{{ $l->warna }};margin-bottom:8px;display:block"></i>
           <p style="font-weight:700;font-size:14px">{{ $l->nama }}</p>
           <p class="text-muted" style="font-size:12px;margin-top:4px">{{ Str::limit($l->deskripsi, 50) }}</p>
+          @if($l->jenis === 'kelompok')
+            <span class="badge badge-info" style="margin-top:8px">Kelompok (Max {{ $l->max_anggota }})</span>
+          @endif
         </div>
         @endforeach
       </div>
@@ -70,6 +73,17 @@
     <div class="card">
       <div class="card-header"><div class="card-title">Detail Konsultasi</div></div>
       <div class="field-group"><label>Judul / Topik Masalah</label><input type="text" name="judul" required placeholder="Contoh: Masalah kepercayaan diri saat presentasi"></div>
+      
+      <div id="anon-option-wrap" style="display:none;margin-bottom:15px;padding:12px;background:rgba(13,124,102,0.05);border-radius:8px">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input type="checkbox" name="is_anonymous" value="1" style="width:20px;height:20px">
+            <div>
+                <span style="font-weight:700;font-size:14px;color:var(--teal)">Kirim secara Anonim (Rahasia)</span>
+                <p style="font-size:11px;color:var(--muted);margin-top:2px">Pesan yang kamu kirim tidak akan tersimpan di riwayatmu, tapi tetap terbaca oleh Guru BK.</p>
+            </div>
+        </label>
+      </div>
+
       <div class="field-group"><label>Ceritakan masalahmu secara detail <span style="color:var(--teal)">(Rahasia)</span></label><textarea name="deskripsi" required style="min-height:150px" placeholder="Ceritakan apa yang sedang kamu alami, rasakan, dan apa yang membuatmu memutuskan untuk berkonsultasi..."></textarea></div>
       <div class="field-group"><label>Tindakan yang sudah kamu lakukan <span style="color:var(--muted);font-weight:400">(opsional)</span></label><textarea name="tindakan_siswa" placeholder="Apakah kamu sudah mencoba melakukan sesuatu untuk mengatasi masalah ini?"></textarea></div>
       <div style="display:flex;gap:10px;justify-content:space-between">
@@ -108,30 +122,29 @@
 
 @push('scripts')
 <script>
-function selectLayanan(id) {
-  selectedLayananId = id;
-  document.querySelectorAll('[id^="layanan-opt-"]').forEach(el => {
-    el.style.border = '2px solid var(--cream-dark)';
-    el.style.background = '';
-  });
-  const el = document.getElementById('layanan-opt-' + id);
-  el.style.border = '2px solid var(--teal)';
-  el.style.background = 'rgba(13,124,102,0.04)';
-  selectedLayananName = el.querySelector('p').textContent;
-  document.getElementById('selected-layanan-id').value = id;
-}
+let selectedLayananId = null;
+let selectedLayananName = '';
+let allowAnon = false;
+let jenisLayanan = 'pribadi';
 
-function selectLayanan(id) {
+function selectLayanan(id, anon, jenis) {
   selectedLayananId = id;
+  allowAnon = anon == 1;
+  jenisLayanan = jenis;
+
   document.querySelectorAll('[id^="layanan-opt-"]').forEach(el => {
     el.style.border = '2px solid var(--cream-dark)';
     el.style.background = '';
   });
+  
   const el = document.getElementById('layanan-opt-' + id);
   el.style.border = '2px solid var(--teal)';
   el.style.background = 'rgba(13,124,102,0.04)';
   selectedLayananName = el.querySelector('p').textContent;
   document.getElementById('selected-layanan-id').value = id;
+  
+  // Show/hide anonymous option
+  document.getElementById('anon-option-wrap').style.display = allowAnon ? 'block' : 'none';
 }
 
 function goStep(n) {

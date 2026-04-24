@@ -17,9 +17,9 @@ Route::get('/', function () {
     return redirect()->route('ebk.dashboard');
 })->name('home');
 
-Route::view('dashboard', 'dashboard')
+Route::view('/ ', '/')
     ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+    ->name('/');
 
 // ============================================================
 // E-BK ROUTES — Semua diproteksi auth + role
@@ -48,6 +48,8 @@ Route::prefix('ebk')->name('ebk.')->middleware(['auth'])->group(function () {
         Route::post('/', [TicketController::class, 'store'])->name('store');
         Route::patch('/{ticket}/status', [TicketController::class, 'updateStatus'])->name('update-status');
         Route::delete('/{ticket}', [TicketController::class, 'destroy'])->name('destroy')->middleware('role:superadmin,admin');
+        Route::get('/join/{invite_code}', [TicketController::class, 'joinGroup'])->name('join-group');
+        Route::post('/{ticket}/members', [TicketController::class, 'addMember'])->name('add-member');
     });
 
     // ---- Chat Real-time ----
@@ -115,17 +117,17 @@ Route::prefix('ebk')->name('ebk.')->middleware(['auth'])->group(function () {
 
     // ---- Profil ----
     Route::get('/profil', function () {
-        return view('ebk.profil.index', ['user' => auth()->user()]);
+        return view('ebk.profil.index', ['user' => auth()->user()->load('dataKelas')]);
     })->name('profil');
 
     Route::post('/profil', function (\Illuminate\Http\Request $request) {
         $user = auth()->user();
         $data = $request->validate([
-            'name'           => 'required|string|max:255',
-            'no_hp'          => 'nullable|string|max:20',
-            'spesialisasi'   => 'nullable|string|max:255',
+            'name' => 'required|string|max:255',
+            'no_hp' => 'nullable|string|max:20',
+            'spesialisasi' => 'nullable|string|max:255',
             'jam_konsultasi' => 'nullable|string|max:100',
-            'pendidikan'     => 'nullable|string|max:100',
+            'pendidikan' => 'nullable|string|max:100',
         ]);
         $user->update($data);
         return back()->with('success', 'Profil berhasil diperbarui.');
@@ -133,10 +135,20 @@ Route::prefix('ebk')->name('ebk.')->middleware(['auth'])->group(function () {
 
     // ---- Siswa: Ajukan Konsultasi (siswa only) ----
     Route::get('/ajukan', function () {
-        $guruList  = \App\Models\User::where('role', 'guru')->where('is_active', true)->get();
-        $layanans  = \App\Models\LayananKonseling::where('is_active', true)->get();
-        return view('ebk.ajukan.index', compact('guruList', 'layanans'));
+        $guruList = \App\Models\User::where('role', 'guru')->where('is_active', true)->get();
+        $layanans = \App\Models\LayananKonseling::where('is_active', true)->get();
+
+        $myGuru = null;
+        $user = auth()->user();
+        if ($user && $user->kelas_id) {
+            $kelas = \App\Models\Kelas::find($user->kelas_id);
+            if ($kelas && $kelas->guru_id) {
+                $myGuru = \App\Models\User::find($kelas->guru_id);
+            }
+        }
+
+        return view('ebk.ajukan.index', compact('guruList', 'layanans', 'myGuru'));
     })->name('ajukan')->middleware('role:siswa');
 });
 
-require __DIR__.'/settings.php';
+require __DIR__ . '/settings.php';

@@ -14,13 +14,24 @@ class User extends Authenticatable
     use HasFactory, Notifiable, TwoFactorAuthenticatable;
 
     protected $fillable = [
-        'name', 'email', 'password',
-        'role', 'nis_nip', 'kelas', 'no_hp', 'is_active',
-        'spesialisasi', 'jam_konsultasi', 'pendidikan',
+        'name',
+        'email',
+        'password',
+        'role',
+        'nis_nip',
+        'kelas',
+        'no_hp',
+        'is_active',
+        'spesialisasi',
+        'jam_konsultasi',
+        'pendidikan',
     ];
 
     protected $hidden = [
-        'password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token',
+        'password',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
+        'remember_token',
     ];
 
     protected function casts(): array
@@ -37,7 +48,7 @@ class User extends Authenticatable
         return Str::of($this->name)
             ->explode(' ')
             ->take(2)
-            ->map(fn ($word) => Str::substr($word, 0, 1))
+            ->map(fn($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
 
@@ -70,13 +81,35 @@ class User extends Authenticatable
         return $this->hasMany(EbkNotification::class, 'user_id');
     }
 
+    public function sharedTickets()
+    {
+        return $this->belongsToMany(Ticket::class, 'ticket_members', 'user_id', 'ticket_id')->withTimestamps();
+    }
+
+    public function dataKelas()
+    {
+        return $this->belongsTo(Kelas::class, 'kelas_id');
+    }
+
     public function isRole(string $role): bool
     {
         return $this->role === $role;
     }
 
-    public function isSuperAdmin(): bool { return $this->role === 'superadmin'; }
-    public function isAdmin(): bool { return $this->role === 'admin'; }
-    public function isGuru(): bool { return $this->role === 'guru'; }
-    public function isSiswa(): bool { return $this->role === 'siswa'; }
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'superadmin';
+    }
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+    public function isGuru(): bool
+    {
+        return $this->role === 'guru';
+    }
+    public function isSiswa(): bool
+    {
+        return $this->role === 'siswa';
+    }
 }

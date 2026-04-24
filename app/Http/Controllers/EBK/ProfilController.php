@@ -12,7 +12,7 @@ class ProfilController extends Controller
 {
     public function index()
     {
-        return view('ebk.profil.index', ['user' => Auth::user()]);
+        return view('ebk.profil.index', ['user' => Auth::user()->load('dataKelas')]);
     }
 
     public function update(Request $request)

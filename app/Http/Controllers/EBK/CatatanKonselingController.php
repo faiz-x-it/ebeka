@@ -15,7 +15,7 @@ class CatatanKonselingController extends Controller
     {
         $guru = Auth::user();
 
-        $query = CatatanKonseling::with(['siswa', 'ticket'])
+        $query = CatatanKonseling::with(['siswa.dataKelas', 'ticket'])
             ->where('guru_id', $guru->id);
 
         if ($search = $request->search) {
@@ -29,7 +29,7 @@ class CatatanKonselingController extends Controller
         }
 
         $catatans  = $query->latest('tanggal')->paginate(10)->withQueryString();
-        $siswaList = User::where('role', 'siswa')->where('is_active', true)->get();
+        $siswaList = User::where('role', 'siswa')->where('is_active', true)->with('dataKelas')->get();
 
         return view('ebk.catatan.index', compact('catatans', 'siswaList'));
     }

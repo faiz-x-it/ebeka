@@ -19,13 +19,16 @@ class ChatController extends Controller
         $user = Auth::user();
 
         if ($user->isGuru()) {
-            $tickets = Ticket::with(['siswa', 'layanan', 'chatMessages'])
+            $tickets = Ticket::with(['siswa.dataKelas', 'layanan', 'chatMessages'])
                 ->where('guru_id', $user->id)
                 ->latest()
                 ->get();
         } else {
             $tickets = Ticket::with(['guru', 'layanan', 'chatMessages'])
-                ->where('siswa_id', $user->id)
+                ->where(function($q) use ($user) {
+                    $q->where('siswa_id', $user->id)
+                      ->orWhereHas('members', fn($mq) => $mq->where('user_id', $user->id));
+                })
                 ->latest()
                 ->get();
         }
@@ -50,7 +53,9 @@ class ChatController extends Controller
                 ->update(['dibaca' => true]);
         }
 
-        return view('ebk.chat.index', compact('tickets', 'activeTicket', 'messages'));
+        $siswaList = $user->isGuru() ? User::where('role', 'siswa')->where('is_active', true)->get() : collect();
+
+        return view('ebk.chat.index', compact('tickets', 'activeTicket', 'messages', 'siswaList'));
     }
 
     public function getMessages(Ticket $ticket)
@@ -58,10 +63,21 @@ class ChatController extends Controller
         $user = Auth::user();
 
         // Authorization
-        if ($user->isSiswa() && $ticket->siswa_id !== $user->id) abort(403);
+        $isMember = $ticket->members()->where('user_id', $user->id)->exists();
+        if ($user->isSiswa() && $ticket->siswa_id !== $user->id && !$isMember) abort(403);
         if ($user->isGuru() && $ticket->guru_id !== $user->id) abort(403);
 
-        $messages = $ticket->chatMessages()->with('sender')->oldest()->get()->map(function ($msg) use ($user) {
+        $messages = $ticket->chatMessages()->with('sender')->oldest()->get();
+
+        // Fitur Anonim: Pesan terhapus dari pengirim (siswa)
+        if ($ticket->is_anonymous && $user->isSiswa()) {
+            $messages = $messages->filter(function($msg) use ($user) {
+                // Sembunyikan pesan jika dikirim oleh si siswa itu sendiri
+                return $msg->sender_id !== $user->id;
+            });
+        }
+
+        $messages = $messages->map(function ($msg) use ($user) {
             return [
                 'id'         => $msg->id,
                 'pesan'      => $msg->pesan,
@@ -89,7 +105,8 @@ class ChatController extends Controller
     {
         $user = Auth::user();
 
-        if ($user->isSiswa() && $ticket->siswa_id !== $user->id) abort(403);
+        $isMember = $ticket->members()->where('user_id', $user->id)->exists();
+        if ($user->isSiswa() && $ticket->siswa_id !== $user->id && !$isMember) abort(403);
         if ($user->isGuru() && $ticket->guru_id !== $user->id) abort(403);
 
         $request->validate(['pesan' => 'required|string|max:1000']);
@@ -114,15 +131,37 @@ class ChatController extends Controller
         broadcast(new MessageSent($message))->toOthers();
 
         // Notifikasi ke penerima
-        $recipientId = $user->isSiswa() ? $ticket->guru_id : $ticket->siswa_id;
-        $notif = EbkNotification::create([
-            'user_id' => $recipientId,
-            'judul'   => 'Pesan Baru',
-            'pesan'   => "Pesan baru di tiket {$ticket->kode}: " . substr($request->pesan, 0, 50) . '...',
-            'tipe'    => 'info',
-            'data'    => ['ticket_id' => $ticket->id],
-        ]);
-        broadcast(new NotificationSent($notif))->toOthers();
+        if ($user->isSiswa()) {
+            // Jika siswa yang kirim, notif ke guru
+            $recipientId = $ticket->guru_id;
+            $notif = EbkNotification::create([
+                'user_id' => $recipientId,
+                'judul'   => 'Pesan Baru',
+                'pesan'   => "Pesan baru di tiket {$ticket->kode}: " . substr($request->pesan, 0, 50) . '...',
+                'tipe'    => 'info',
+                'data'    => ['ticket_id' => $ticket->id],
+            ]);
+            broadcast(new NotificationSent($notif))->toOthers();
+        } else {
+            // Jika guru yang kirim, notif ke semua members (siswa yang tergabung)
+            $recipients = $ticket->members()->where('user_id', '!=', $user->id)->get();
+            
+            // Juga notif ke siswa_id utama jika dia bukan member (meskipun harusnya dia member)
+            if ($ticket->siswa_id && !$recipients->contains('id', $ticket->siswa_id)) {
+                $recipients->push($ticket->siswa);
+            }
+
+            foreach ($recipients as $recipient) {
+                $notif = EbkNotification::create([
+                    'user_id' => $recipient->id,
+                    'judul'   => 'Pesan Baru',
+                    'pesan'   => "Pesan baru di tiket {$ticket->kode}: " . substr($request->pesan, 0, 50) . '...',
+                    'tipe'    => 'info',
+                    'data'    => ['ticket_id' => $ticket->id],
+                ]);
+                broadcast(new NotificationSent($notif))->toOthers();
+            }
+        }
 
         return response()->json([
             'id'         => $message->id,

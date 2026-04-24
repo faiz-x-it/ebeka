@@ -54,7 +54,7 @@
               {{ ucfirst($u->role) }}
             </span>
           </td>
-          <td>{{ $u->kelas->name ?? '—' }}</td>
+          <td>{{ $u->dataKelas?->name ?? '—' }}</td>
           <td>
             <span class="badge {{ $u->is_active ? 'badge-success' : 'badge-danger' }}">
               {{ $u->is_active ? 'Aktif' : 'Nonaktif' }}

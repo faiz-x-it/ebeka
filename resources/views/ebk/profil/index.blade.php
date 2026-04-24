@@ -53,7 +53,7 @@
       @if($user->isSiswa())
         <div class="field-group">
           <label>Kelas</label>
-          <input type="text" value="{{ $user->kelas->name ?? '—' }}" readonly style="background: var(--cream);">
+          <input type="text" value="{{ $user->dataKelas?->name ?? '—' }}" readonly style="background: var(--cream);">
         </div>
       @endif
 

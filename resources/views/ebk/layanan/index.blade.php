@@ -23,7 +23,7 @@
       <span class="badge {{ $l->is_active ? 'badge-success' : 'badge-danger' }}">{{ $l->is_active ? 'Aktif' : 'Nonaktif' }}</span>
       <span class="text-muted" style="font-size:11px">{{ $l->tickets_count }} tiket</span>
       <div class="action-btns">
-        <button class="btn btn-secondary btn-sm" onclick="editLayanan({{ $l->id }},'{{ addslashes($l->nama) }}','{{ addslashes($l->deskripsi) }}','{{ $l->icon }}','{{ $l->warna }}',{{ $l->is_active?1:0 }})">
+        <button class="btn btn-secondary btn-sm" onclick="editLayanan({{ $l->id }},'{{ addslashes($l->nama) }}','{{ addslashes($l->deskripsi) }}','{{ $l->icon }}','{{ $l->warna }}',{{ $l->is_active?1:0 }}, '{{ $l->jenis }}', {{ $l->allow_anonymous?1:0 }}, {{ $l->max_anggota ?? 'null' }})">
           <i class="fas fa-edit"></i>
         </button>
         <form method="POST" action="{{ route('ebk.layanan.destroy', $l) }}" onsubmit="return confirm('Hapus layanan ini?')">
@@ -50,6 +50,25 @@
         <div class="field-group"><label>Ikon (Font Awesome)</label><input type="text" name="icon" placeholder="fa-user" value="fa-comment"></div>
         <div class="field-group"><label>Warna Hex</label><input type="color" name="warna" value="#0d7c66" style="padding:4px;height:44px"></div>
       </div>
+      <div class="form-row">
+        <div class="field-group">
+            <label>Jenis Layanan</label>
+            <select name="jenis" class="form-control" onchange="toggleKelompok(this.value, 'add')">
+                <option value="pribadi">Pribadi</option>
+                <option value="kelompok">Kelompok</option>
+            </select>
+        </div>
+        <div class="field-group" id="group-max-add" style="display:none">
+            <label>Max Peserta</label>
+            <input type="number" name="max_anggota" placeholder="5-10" min="2" max="50">
+        </div>
+      </div>
+      <div class="field-group" style="margin-top:10px">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input type="checkbox" name="allow_anonymous" value="1" style="width:18px;height:18px">
+            <span style="font-size:14px">Izinkan Anonim (Pribadi) / Rahasia</span>
+        </label>
+      </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('modal-layanan')">Batal</button>
         <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan</button>
@@ -70,6 +89,25 @@
         <div class="field-group"><label>Ikon</label><input type="text" name="icon" id="e-icon"></div>
         <div class="field-group"><label>Warna</label><input type="color" name="warna" id="e-warna" style="padding:4px;height:44px"></div>
       </div>
+      <div class="form-row">
+        <div class="field-group">
+            <label>Jenis Layanan</label>
+            <select name="jenis" id="e-jenis" class="form-control" onchange="toggleKelompok(this.value, 'edit')">
+                <option value="pribadi">Pribadi</option>
+                <option value="kelompok">Kelompok</option>
+            </select>
+        </div>
+        <div class="field-group" id="group-max-edit" style="display:none">
+            <label>Max Peserta</label>
+            <input type="number" name="max_anggota" id="e-max" min="2" max="50">
+        </div>
+      </div>
+      <div class="field-group" style="margin-top:10px">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input type="checkbox" name="allow_anonymous" id="e-anonymous" value="1" style="width:18px;height:18px">
+            <span style="font-size:14px">Izinkan Anonim (Pribadi) / Rahasia</span>
+        </label>
+      </div>
       <div class="field-group"><label style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--cream);border-radius:var(--radius-sm)">
         <span style="font-size:14px;font-weight:500">Status Aktif</span>
         <input type="checkbox" name="is_active" id="e-active" value="1" style="accent-color:var(--teal);width:18px;height:18px">
@@ -84,14 +122,25 @@
 
 @push('scripts')
 <script>
-function editLayanan(id, nama, deskripsi, icon, warna, isActive) {
+function editLayanan(id, nama, deskripsi, icon, warna, isActive, jenis, allowAnon, maxAnggota) {
   document.getElementById('e-nama').value = nama;
   document.getElementById('e-deskripsi').value = deskripsi;
   document.getElementById('e-icon').value = icon;
   document.getElementById('e-warna').value = warna;
   document.getElementById('e-active').checked = isActive == 1;
+  document.getElementById('e-jenis').value = jenis;
+  document.getElementById('e-anonymous').checked = allowAnon == 1;
+  document.getElementById('e-max').value = maxAnggota;
+  
+  toggleKelompok(jenis, 'edit');
+  
   document.getElementById('form-edit-layanan').action = '/ebk/layanan/' + id;
   openModal('modal-layanan-edit');
+}
+
+function toggleKelompok(val, context) {
+    const el = document.getElementById(context === 'add' ? 'group-max-add' : 'group-max-edit');
+    el.style.display = val === 'kelompok' ? 'block' : 'none';
 }
 </script>
 @endpush

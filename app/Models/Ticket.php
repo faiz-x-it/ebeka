@@ -10,6 +10,11 @@ class Ticket extends Model
         'kode', 'siswa_id', 'guru_id', 'layanan_id',
         'judul', 'deskripsi', 'tindakan_siswa',
         'status', 'kesimpulan_akhir',
+        'is_anonymous', 'invite_code',
+    ];
+
+    protected $casts = [
+        'is_anonymous' => 'boolean',
     ];
 
     public function siswa()
@@ -35,6 +40,16 @@ class Ticket extends Model
     public function catatanKonseling()
     {
         return $this->hasMany(CatatanKonseling::class, 'ticket_id');
+    }
+
+    public function members()
+    {
+        return $this->belongsToMany(User::class, 'ticket_members', 'ticket_id', 'user_id')->withTimestamps();
+    }
+
+    public function isKelompok(): bool
+    {
+        return $this->layanan->jenis === 'kelompok';
     }
 
     public static function generateKode(): string

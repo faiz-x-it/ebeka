@@ -31,7 +31,7 @@ class UserController extends Controller
             $query->where('kelas_id', $kelas_id);
         }
 
-        $users = $query->with('kelas')->orderBy('role')->orderBy('name')->paginate(20)->withQueryString();
+        $users = $query->with('dataKelas')->orderBy('role')->orderBy('name')->paginate(20)->withQueryString();
         $kelasList = Kelas::orderBy('name')->get();
 
         return view('ebk.users.index', compact('users', 'kelasList'));

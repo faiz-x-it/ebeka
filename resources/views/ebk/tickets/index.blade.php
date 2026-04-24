@@ -67,8 +67,8 @@
     <div class="ticket-desc">{{ $ticket->deskripsi }}</div>
     <div class="ticket-footer">
       <div class="ticket-guru">
-        <div class="ticket-guru-avatar">{{ auth()->user()->isSiswa() ? $ticket->guru->initials() : $ticket->siswa->initials() }}</div>
-        <div class="ticket-guru-name">{{ auth()->user()->isSiswa() ? $ticket->guru->name : $ticket->siswa->name }}</div>
+        <div class="ticket-guru-avatar">{{ auth()->user()->isSiswa() ? ($ticket->guru->initials() ?? 'BK') : ($ticket->siswa ? $ticket->siswa->initials() : 'G') }}</div>
+        <div class="ticket-guru-name">{{ auth()->user()->isSiswa() ? ($ticket->guru->name ?? 'Guru BK') : ($ticket->siswa ? $ticket->siswa->name : '(Room Kelompok)') }}</div>
       </div>
       <div class="action-btns">
         @if($ticket->status !== 'selesai')
@@ -122,7 +122,7 @@
           <tr>
             <td><span class="ticket-id" style="font-size: 12px;">{{ $ticket->kode }}</span></td>
             <td><div style="font-weight: 600; font-size: 14px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ $ticket->judul }}</div></td>
-            <td>{{ auth()->user()->isSiswa() ? ($ticket->guru->name ?? 'Belum ditetapkan') : ($ticket->siswa->name ?? '-') }}</td>
+            <td>{{ auth()->user()->isSiswa() ? ($ticket->guru->name ?? 'Belum ditetapkan') : ($ticket->siswa ? $ticket->siswa->name : '(Kelompok)') }}</td>
             <td>{{ $ticket->layanan->nama ?? '-' }}</td>
             <td><span class="badge {{ $ticket->badge_class }}">{{ $ticket->status_label }}</span></td>
             <td>
@@ -156,28 +156,29 @@
     <div class="modal-header"><h3>Buat Tiket Baru</h3><button class="modal-close" onclick="closeModal('modal-ticket')">✕</button></div>
     <form method="POST" action="{{ route('ebk.tickets.store') }}">
       @csrf
-      <div class="field-group"><label>Siswa</label>
-        <select name="siswa_id" required>
-          <option value="">Pilih siswa...</option>
-          @foreach($siswaList as $s)
-          <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->nis_nip }})</option>
-          @endforeach
-        </select>
-      </div>
+        <div class="field-group"><label>Jenis Layanan</label>
+          <select name="layanan_id" id="modal_layanan_id" required onchange="toggleSiswaRequired()">
+            @foreach($layanans as $l)
+            <option value="{{ $l->id }}" data-jenis="{{ $l->jenis }}">{{ $l->nama }} ({{ ucfirst($l->jenis) }})</option>
+            @endforeach
+          </select>
+        </div>
       <div class="form-row">
         <div class="field-group"><label>Guru BK</label>
           <select name="guru_id" required>
             @foreach($guruList as $g)
-            <option value="{{ $g->id }}" {{ auth()->user()->isGuru() && $g->id === auth()->id() ? 'selected' : '' }}>{{ $g->name }}</option>
+            <option value="{{ $g->id }}" {{ auth()->id() === $g->id ? 'selected' : '' }}>{{ $g->name }}</option>
             @endforeach
           </select>
         </div>
-        <div class="field-group"><label>Jenis Layanan</label>
-          <select name="layanan_id" required>
-            @foreach($layanans as $l)
-            <option value="{{ $l->id }}">{{ $l->nama }}</option>
+        <div id="siswa_selection_field" class="field-group"><label>Target Siswa <span id="siswa_required_label" style="color:var(--danger)">*</span></label>
+          <select name="siswa_id" id="modal_siswa_id" required>
+            <option value="">Pilih siswa...</option>
+            @foreach($siswaList as $s)
+            <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->nis_nip }})</option>
             @endforeach
           </select>
+          <small id="siswa_help_text" style="color:var(--muted);display:none">Kosongkan jika ingin membuat room kelompok kosong (join via link/tambah manual).</small>
         </div>
       </div>
       <div class="field-group"><label>Judul Masalah</label><input type="text" name="judul" required placeholder="Judul singkat masalah..."></div>
@@ -214,6 +215,33 @@ function selesaikan(id) {
   document.getElementById('form-selesaikan').action = '/ebk/tickets/' + id + '/status';
   openModal('modal-selesaikan');
 }
+
+function toggleSiswaRequired() {
+    const selectLayanan = document.getElementById('modal_layanan_id');
+    const selectedOption = selectLayanan.options[selectLayanan.selectedIndex];
+    const jenis = selectedOption.getAttribute('data-jenis');
+    
+    const siswaSelect = document.getElementById('modal_siswa_id');
+    const requiredLabel = document.getElementById('siswa_required_label');
+    const helpText = document.getElementById('siswa_help_text');
+    
+    if (jenis === 'kelompok') {
+        siswaSelect.required = false;
+        requiredLabel.style.display = 'none';
+        helpText.style.display = 'block';
+    } else {
+        siswaSelect.required = true;
+        requiredLabel.style.display = 'inline';
+        helpText.style.display = 'none';
+    }
+}
+
+// Initialize on open
+document.addEventListener('DOMContentLoaded', function() {
+    if (document.getElementById('modal_layanan_id')) {
+        toggleSiswaRequired();
+    }
+});
 </script>
 @endpush
 @endsection

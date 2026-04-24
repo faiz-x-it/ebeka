@@ -19,6 +19,7 @@ class RekapController extends Controller
         $guruId = $user->isGuru() ? $user->id : null;
 
         $rekapSiswa = User::where('role', 'siswa')
+            ->with(['dataKelas'])
             ->withCount([
                 'ticketsSebagaiSiswa as total_kasus' => function ($q) use ($guruId) {
                     if ($guruId) $q->where('guru_id', $guruId);
